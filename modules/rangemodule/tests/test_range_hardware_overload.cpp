@@ -22,15 +22,11 @@ static int constexpr rangeEntityId = 1020;
 static const char* RangeAutomaticComponent("PAR_RangeAutomatic");
 static const char* RangeGroupingComponent("PAR_ChannelGrouping");
 
-static constexpr int DspChannelUl1 = 0; // m0
-static constexpr int DspChannelIl1 = 1; // m3
-static constexpr int DspChannelUl2 = 2; // m1
-static constexpr int DspChannelIl2 = 3; // m4
-
 static const char* UL1RangeComponent("PAR_Channel1Range");
-static const char* IL1RangeComponent("PAR_Channel4Range");
+//static const char* IL1RangeComponent("PAR_Channel4Range");
 
-static constexpr int channelCountInpected = 8;
+//static constexpr int channelCountInpected = 8;
+
 
 void test_range_hardware_overload::init()
 {
