@@ -16,7 +16,6 @@
 
 QTEST_MAIN(test_range_automatic)
 
-static int constexpr waitingTimeForRangeDecrease = 3000;
 static int constexpr rangeEntityId = 1020;
 static const char* UL1RangeComponent("PAR_Channel1Range");
 static const char* UL2RangeComponent("PAR_Channel2Range");
