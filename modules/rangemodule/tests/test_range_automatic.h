@@ -36,9 +36,6 @@ private slots:
     void rmsOverloadRangeAutomaticDC();
     void peakOverloadRangeAutomaticDC();
 
-    /*void rangeAutomaticOnRangeDecrease();
-    void rangeAutomaticOnRangeDecreasePartially();
-    void timerForRangeDecreaseNull();*/
     void rangeAutomaticOnGroupingOff();
     void rangeAutomaticOnGroupingOn();
 
