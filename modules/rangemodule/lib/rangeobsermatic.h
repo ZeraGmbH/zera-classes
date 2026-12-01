@@ -68,7 +68,7 @@ private slots:
     void onVeinRangeAutoSet(const QVariant &rangeAuto);
     void onVeinRangeGroupingSet(const QVariant rangeGrouping);
     void onVeinOverloadReset(const QVariant &overload); // vein cannot set!
-    void onVeinPreScalingSet();
+    void onVeinPreScalingAnyChange();
 
     void catchInterfaceAnswer(quint32 msgnr, quint8 reply);
 private:

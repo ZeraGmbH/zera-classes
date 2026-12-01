@@ -553,8 +553,8 @@ void cRangeObsermatic::onActivationDone()
     }
 
     for (int i = 0; i < m_veinRangeGroupPreScalingList.length(); i++) {
-        connect(m_veinRangeGroupPreScalingList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinPreScalingSet);
-        connect(m_veinRangeGroupPreScalingEnabledList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinPreScalingSet);
+        connect(m_veinRangeGroupPreScalingList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinPreScalingAnyChange);
+        connect(m_veinRangeGroupPreScalingEnabledList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinPreScalingAnyChange);
     }
 
     connect(m_veinParRangeAutomaticOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinRangeAutoSet);
@@ -715,7 +715,7 @@ void cRangeObsermatic::onVeinOverloadReset(const QVariant &overload)
     connect(m_veinParOverloadOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinOverloadReset);
 }
 
-void cRangeObsermatic::onVeinPreScalingSet()
+void cRangeObsermatic::onVeinPreScalingAnyChange()
 {
     for(int i=0; i<m_veinRangeGroupPreScalingInfo.length(); ++i){
         double factor = 1;
