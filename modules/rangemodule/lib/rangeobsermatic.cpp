@@ -314,7 +314,6 @@ enum rangeObsermaticCmds
     writegainScale,
     resetstatus,
     readstatus,
-
 };
 
 void cRangeObsermatic::rangeAutomatic()

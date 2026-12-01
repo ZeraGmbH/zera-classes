@@ -293,9 +293,17 @@ void cRangeMeasChannel::catchInterfaceAnswer(quint32 msgnr, quint8 reply, QVaria
                          qPrintable(getAlias()), // channel alias
                          reply);
                 notifyError(setRangeErrMsg);
-            } // perhaps some error output
-            emit cmdDone(msgnr);
+            }
             break;
+        case resetchannelstatusbitmask_instatemachine:
+            if (reply == ack)
+                emit activationContinue();
+            else
+                notifyError(resetChannelStatusErrMsg);
+            break;
+
+        // These still need insane (we habe the pcb interface so others use it)
+        // cmdDone feedback
         case readchannelstatusbitmask:
             if (reply == ack)
                 m_statusBitMask = answer.toInt();
@@ -308,12 +316,6 @@ void cRangeMeasChannel::catchInterfaceAnswer(quint32 msgnr, quint8 reply, QVaria
             else
                 notifyError(resetChannelStatusErrMsg);
             emit cmdDone(msgnr);
-            break;
-        case resetchannelstatusbitmask_instatemachine:
-            if (reply == ack)
-                emit activationContinue();
-            else
-                notifyError(resetChannelStatusErrMsg);
             break;
         }
     }
