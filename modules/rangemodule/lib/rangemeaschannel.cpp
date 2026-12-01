@@ -285,7 +285,7 @@ void cRangeMeasChannel::catchInterfaceAnswer(quint32 msgnr, quint8 reply, QVaria
         case setmeaschannelrange:
             if (reply == ack) {
                 m_actRangeName = m_nextRangeName;
-                emit sigNewRange(m_actRangeName); // TODO -> CRO
+                emit sigRangeSetFinished(m_actRangeName); // TODO -> CRO
             }
             else {
                 qWarning("Set range %s on %s failed with %i!",

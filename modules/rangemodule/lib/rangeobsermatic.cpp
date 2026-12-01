@@ -538,8 +538,8 @@ void cRangeObsermatic::onActivationDone()
 {
     for (int channelIdx = 0; channelIdx < m_RangeMeasChannelList.count(); ++channelIdx) {
         const cRangeMeasChannel *rangeMeasChannel = m_RangeMeasChannelList.at(channelIdx);
-        connect(rangeMeasChannel, &cRangeMeasChannel::sigNewRange, this, [=](const QString &rangeName) {
-            handleNewRange(channelIdx, rangeName);
+        connect(rangeMeasChannel, &cRangeMeasChannel::sigRangeSetFinished, this, [=](const QString &rangeName) {
+            handleRangeSetFinished(channelIdx, rangeName);
         });
     }
     // our initial range set from configuration
@@ -745,7 +745,7 @@ void cRangeObsermatic::onVeinPreScalingAnyChange()
     setRanges(true);
 }
 
-void cRangeObsermatic::handleNewRange(int channelIdx, const QString &rangeName)
+void cRangeObsermatic::handleRangeSetFinished(int channelIdx, const QString &rangeName)
 {
     const QString &channelMName = m_RangeMeasChannelList[channelIdx]->getMName();
     const QString rangeAlias = ChannelRangeObserver::Range::getAliasFromName(rangeName);

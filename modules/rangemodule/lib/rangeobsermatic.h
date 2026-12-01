@@ -82,7 +82,7 @@ private:
     void rangeAutomatic();
     void groupHandling();
     void setRanges(bool force = false); // here we really set ranges
-    void handleNewRange(int channelIdx, const QString &rangeName);
+    void handleRangeSetFinished(int channelIdx, const QString &rangeName);
 
     QList<int> getChannelGroupAliasIdxListForChannel(int channelIdx);
     double getPreScaling(int channelIdx);
