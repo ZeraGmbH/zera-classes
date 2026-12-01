@@ -113,8 +113,7 @@ void TestSniffer::onVeinValueSet(int entityId, const QString &componentName, con
 {
     QJsonObject jsonVeinSet;
     jsonVeinSet["Am a"] = accessLabel;
-    jsonVeinSet["veinEntityId"] = entityId;
-    jsonVeinSet["veinComponentName"] = componentName;
+    jsonVeinSet["veinComponent"] = QString("%1 / %2").arg(entityId).arg(componentName);
     jsonVeinSet["veinValue"] = VeinStorage::DumpJson::convertToJsonValue(setValue);
     jsonVeinSet["timeMs"] = TimeMachineForTest::getInstance()->getCurrentTimeMs();
     m_signalsCollected.append(jsonVeinSet);

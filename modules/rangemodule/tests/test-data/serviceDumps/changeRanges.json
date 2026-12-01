@@ -95,134 +95,115 @@
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel1Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel1Peak",
             "veinValue": 7.0710678
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel2Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel2Peak",
             "veinValue": 7.0710678
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel3Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel3Peak",
             "veinValue": 7.0710678
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel4Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel4Peak",
             "veinValue": 1.4142135
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel5Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel5Peak",
             "veinValue": 1.4142135
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel6Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel6Peak",
             "veinValue": 1.4142135
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel7Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel7Peak",
             "veinValue": 7.0710678
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel8Peak",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel8Peak",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Frequency",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Frequency",
             "veinValue": 50
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel1Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel1Rms",
             "veinValue": 5
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel2Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel2Rms",
             "veinValue": 5
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel3Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel3Rms",
             "veinValue": 5
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel4Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel4Rms",
             "veinValue": 1
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel5Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel5Rms",
             "veinValue": 1
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel6Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel6Rms",
             "veinValue": 1
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel7Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel7Rms",
             "veinValue": 5
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "ACT_Channel8Rms",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / ACT_Channel8Rms",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 501,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 1
         },
         {
@@ -286,8 +267,7 @@
         {
             "Am a": "VeinChange",
             "timeMs": 1002,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 1
         },
         {
@@ -299,15 +279,13 @@
         {
             "Am a": "VeinChange",
             "timeMs": 1002,
-            "veinComponentName": "INF_Channel1ActREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel1ActREJ",
             "veinValue": 8
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1002,
-            "veinComponentName": "INF_Channel1ActOVLREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel1ActOVLREJ",
             "veinValue": 10.000001
         },
         {
@@ -329,29 +307,25 @@
         {
             "Am a": "VeinChange",
             "timeMs": 1002,
-            "veinComponentName": "PAR_Channel1Range",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / PAR_Channel1Range",
             "veinValue": "8V"
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1002,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1002,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1002,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 1
         },
         {
@@ -410,8 +384,7 @@
         {
             "Am a": "VeinChange",
             "timeMs": 1503,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 1
         },
         {
@@ -423,15 +396,13 @@
         {
             "Am a": "VeinChange",
             "timeMs": 1503,
-            "veinComponentName": "INF_Channel4ActREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel4ActREJ",
             "veinValue": 5
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1503,
-            "veinComponentName": "INF_Channel4ActOVLREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel4ActOVLREJ",
             "veinValue": 6.2499996
         },
         {
@@ -453,29 +424,25 @@
         {
             "Am a": "VeinChange",
             "timeMs": 1503,
-            "veinComponentName": "PAR_Channel4Range",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / PAR_Channel4Range",
             "veinValue": "5A"
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1503,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1503,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 1503,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 1
         },
         {
@@ -534,8 +501,7 @@
         {
             "Am a": "VeinChange",
             "timeMs": 2004,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 1
         },
         {
@@ -547,15 +513,13 @@
         {
             "Am a": "VeinChange",
             "timeMs": 2004,
-            "veinComponentName": "INF_Channel1ActREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel1ActREJ",
             "veinValue": 250
         },
         {
             "Am a": "VeinChange",
             "timeMs": 2004,
-            "veinComponentName": "INF_Channel1ActOVLREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel1ActOVLREJ",
             "veinValue": 312.49999
         },
         {
@@ -577,29 +541,25 @@
         {
             "Am a": "VeinChange",
             "timeMs": 2004,
-            "veinComponentName": "PAR_Channel1Range",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / PAR_Channel1Range",
             "veinValue": "250V"
         },
         {
             "Am a": "VeinChange",
             "timeMs": 2004,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 2004,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 2004,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 1
         },
         {
@@ -658,15 +618,13 @@
         {
             "Am a": "VeinChange",
             "timeMs": 2505,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 2505,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 1
         },
         {
@@ -725,8 +683,7 @@
         {
             "Am a": "VeinChange",
             "timeMs": 3006,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 1
         },
         {
@@ -738,15 +695,13 @@
         {
             "Am a": "VeinChange",
             "timeMs": 3006,
-            "veinComponentName": "INF_Channel1ActREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel1ActREJ",
             "veinValue": 8
         },
         {
             "Am a": "VeinChange",
             "timeMs": 3006,
-            "veinComponentName": "INF_Channel1ActOVLREJ",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / INF_Channel1ActOVLREJ",
             "veinValue": 10.000001
         },
         {
@@ -768,29 +723,25 @@
         {
             "Am a": "VeinChange",
             "timeMs": 3006,
-            "veinComponentName": "PAR_Channel1Range",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / PAR_Channel1Range",
             "veinValue": "8V"
         },
         {
             "Am a": "VeinChange",
             "timeMs": 3006,
-            "veinComponentName": "SIG_Ranging",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Ranging",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 3006,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 0
         },
         {
             "Am a": "VeinChange",
             "timeMs": 3006,
-            "veinComponentName": "SIG_Measuring",
-            "veinEntityId": 1020,
+            "veinComponent": "1020 / SIG_Measuring",
             "veinValue": 1
         },
         {
