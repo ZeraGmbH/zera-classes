@@ -549,17 +549,17 @@ void cRangeObsermatic::onActivationDone()
     // lets now connect signals so we become alive
     const QStringList channelMNames = m_pModule->getSharedChannelRangeObserver()->getChannelMNames();
     for (int i = 0; i < channelMNames.count(); i++) {
-        connect(m_veinRangeAliasParameterList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onNewRange);
+        connect(m_veinRangeAliasParameterList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinRangeSet);
     }
 
     for (int i = 0; i < m_veinRangeGroupPreScalingList.length(); i++) {
-        connect(m_veinRangeGroupPreScalingList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::preScalingChanged);
-        connect(m_veinRangeGroupPreScalingEnabledList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::preScalingChanged);
+        connect(m_veinRangeGroupPreScalingList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinPreScalingSet);
+        connect(m_veinRangeGroupPreScalingEnabledList.at(i), &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinPreScalingSet);
     }
 
-    connect(m_veinParRangeAutomaticOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::newRangeAuto);
-    connect(m_veinParGroupingOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::newGrouping);
-    connect(m_veinParOverloadOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinChangeOverload);
+    connect(m_veinParRangeAutomaticOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinRangeAutoSet);
+    connect(m_veinParGroupingOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinRangeGroupingSet);
+    connect(m_veinParOverloadOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinOverloadReset);
 
     for (int i = 0; i < m_RangeMeasChannelList.count(); i++) {
         const cRangeMeasChannel *rangeMeasChannel = m_RangeMeasChannelList.at(i);
@@ -635,11 +635,10 @@ void cRangeObsermatic::analyzeStatus()
     }
 }
 
-void cRangeObsermatic::onNewRange(const QVariant &rangeAliasVariant)
+void cRangeObsermatic::onVeinRangeSet(const QVariant &rangeAlias)
 {
     VfModuleParameter *pParameter = qobject_cast<VfModuleParameter*>(sender()); // get sender of updated signal
-    const QString rangeAlias = rangeAliasVariant.toString();
-    const QString rangeName = ChannelRangeObserver::Range::getNameFromAlias(rangeAlias);
+    const QString rangeName = ChannelRangeObserver::Range::getNameFromAlias(rangeAlias.toString());
 
     // * ranges use deferred notification: new value in param 'range' / old value from getValue()
     // * SCPI requires notification to finish command
@@ -670,7 +669,7 @@ void cRangeObsermatic::onNewRange(const QVariant &rangeAliasVariant)
 }
 
 // called when range automatic becomes on or off
-void cRangeObsermatic::newRangeAuto(const QVariant &rangeAuto)
+void cRangeObsermatic::onVeinRangeAutoSet(const QVariant &rangeAuto)
 {
     m_ConfPar.m_nRangeAutoAct.m_nActive = rangeAuto.toInt();
     if (m_ConfPar.m_nRangeAutoAct.m_nActive == 1) {
@@ -682,7 +681,7 @@ void cRangeObsermatic::newRangeAuto(const QVariant &rangeAuto)
 }
 
 // called when grouping becomes on or off
-void cRangeObsermatic::newGrouping(const QVariant rangeGrouping)
+void cRangeObsermatic::onVeinRangeGroupingSet(const QVariant rangeGrouping)
 {
     m_ConfPar.m_nGroupAct.m_nActive = rangeGrouping.toInt();
     if ( m_ConfPar.m_nGroupAct.m_nActive == 1 ) {
@@ -701,10 +700,10 @@ void cRangeObsermatic::setOverloadVeinComponent(bool overloadOn)
         m_veinParOverloadOnOff->setValue(QVariant(0));
 
     m_rangeSetManual = false;
-    connect(m_veinParOverloadOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinChangeOverload);
+    connect(m_veinParOverloadOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinOverloadReset);
 }
 
-void cRangeObsermatic::onVeinChangeOverload(const QVariant &overload)
+void cRangeObsermatic::onVeinOverloadReset(const QVariant &overload)
 {
     disconnect(m_veinParOverloadOnOff, 0, this, 0); // we don't want a signal here
     if (overload.toInt() == 0) // allthough there is a validation for this value we only accept 0 here
@@ -713,10 +712,10 @@ void cRangeObsermatic::onVeinChangeOverload(const QVariant &overload)
 
     // in each case we reset overload here
     m_veinParOverloadOnOff->setValue(0);
-    connect(m_veinParOverloadOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinChangeOverload);
+    connect(m_veinParOverloadOnOff, &VfModuleParameter::sigValueChanged, this, &cRangeObsermatic::onVeinOverloadReset);
 }
 
-void cRangeObsermatic::preScalingChanged()
+void cRangeObsermatic::onVeinPreScalingSet()
 {
     for(int i=0; i<m_veinRangeGroupPreScalingInfo.length(); ++i){
         double factor = 1;

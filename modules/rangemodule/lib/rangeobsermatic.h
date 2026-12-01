@@ -64,11 +64,11 @@ private slots:
     void readStatus();
     void analyzeStatus();
 
-    void onNewRange(const QVariant &rangeAliasVariant);
-    void newRangeAuto(const QVariant &rangeAuto);
-    void newGrouping(const QVariant rangeGrouping);
-    void onVeinChangeOverload(const QVariant &overload);
-    void preScalingChanged();
+    void onVeinRangeSet(const QVariant &rangeAlias);
+    void onVeinRangeAutoSet(const QVariant &rangeAuto);
+    void onVeinRangeGroupingSet(const QVariant rangeGrouping);
+    void onVeinOverloadReset(const QVariant &overload); // vein cannot set!
+    void onVeinPreScalingSet();
 
     void catchInterfaceAnswer(quint32 msgnr, quint8 reply);
 private:
