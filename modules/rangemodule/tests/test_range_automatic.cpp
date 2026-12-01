@@ -305,7 +305,7 @@ void test_range_automatic::checkRmsOverload()
 
     TimeMachineForTest::getInstance()->processTimers(501);
 
-    sniffer.addComment("Before range change");
+    sniffer.addComment("Before range change"); // Interesting: Although range does not change we lots of activity
     m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "250V");
     m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "10A");
     m_testRunner->setVfComponent(rangeEntityId,"PAR_Overload", 0);
