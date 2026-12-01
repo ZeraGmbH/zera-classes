@@ -1,0 +1,864 @@
+{
+    "signals": [
+        {
+            "Am a": "Comment",
+            "comment": "--- Before overload ---",
+            "timeMs": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "SIG_Measuring",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel1Peak",
+            "veinEntityId": 1020,
+            "veinValue": 8.485281
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel2Peak",
+            "veinEntityId": 1020,
+            "veinValue": 8.485281
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel3Peak",
+            "veinEntityId": 1020,
+            "veinValue": 8.485281
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel4Peak",
+            "veinEntityId": 1020,
+            "veinValue": 8.485281
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel5Peak",
+            "veinEntityId": 1020,
+            "veinValue": 8.485281
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel6Peak",
+            "veinEntityId": 1020,
+            "veinValue": 8.485281
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel7Peak",
+            "veinEntityId": 1020,
+            "veinValue": 8.485281
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel8Peak",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Frequency",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel1Rms",
+            "veinEntityId": 1020,
+            "veinValue": 6
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel2Rms",
+            "veinEntityId": 1020,
+            "veinValue": 6
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel3Rms",
+            "veinEntityId": 1020,
+            "veinValue": 6
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel4Rms",
+            "veinEntityId": 1020,
+            "veinValue": 6
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel5Rms",
+            "veinEntityId": 1020,
+            "veinValue": 6
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel6Rms",
+            "veinEntityId": 1020,
+            "veinValue": 6
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel7Rms",
+            "veinEntityId": 1020,
+            "veinValue": 6
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "ACT_Channel8Rms",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "SIG_Measuring",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "SIG_Measuring",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 0,
+            "veinComponentName": "SIG_Measuring",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "Comment",
+            "comment": "--- Cause overload U ---",
+            "timeMs": 501
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Measuring",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel1Peak",
+            "veinEntityId": 1020,
+            "veinValue": 14.283558
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel2Peak",
+            "veinEntityId": 1020,
+            "veinValue": 14.283558
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel3Peak",
+            "veinEntityId": 1020,
+            "veinValue": 14.283558
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel4Peak",
+            "veinEntityId": 1020,
+            "veinValue": 14.283558
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel5Peak",
+            "veinEntityId": 1020,
+            "veinValue": 14.283558
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel6Peak",
+            "veinEntityId": 1020,
+            "veinValue": 14.283558
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel7Peak",
+            "veinEntityId": 1020,
+            "veinValue": 14.283558
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel1Rms",
+            "veinEntityId": 1020,
+            "veinValue": 10.1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel2Rms",
+            "veinEntityId": 1020,
+            "veinValue": 10.1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel3Rms",
+            "veinEntityId": 1020,
+            "veinValue": 10.1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel4Rms",
+            "veinEntityId": 1020,
+            "veinValue": 10.1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel5Rms",
+            "veinEntityId": 1020,
+            "veinValue": 10.1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel6Rms",
+            "veinEntityId": 1020,
+            "veinValue": 10.1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "ACT_Channel7Rms",
+            "veinEntityId": 1020,
+            "veinValue": 10.1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Channel1OVL",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Channel2OVL",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Channel3OVL",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Channel7OVL",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "PAR_Overload",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Ranging",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel1ActREJ",
+            "veinEntityId": 1020,
+            "veinValue": 250
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel1ActOVLREJ",
+            "veinEntityId": 1020,
+            "veinValue": 312.49999
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel2ActREJ",
+            "veinEntityId": 1020,
+            "veinValue": 250
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel2ActOVLREJ",
+            "veinEntityId": 1020,
+            "veinValue": 312.49999
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel3ActREJ",
+            "veinEntityId": 1020,
+            "veinValue": 250
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel3ActOVLREJ",
+            "veinEntityId": 1020,
+            "veinValue": 312.49999
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel7ActREJ",
+            "veinEntityId": 1020,
+            "veinValue": 250
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "INF_Channel7ActOVLREJ",
+            "veinEntityId": 1020,
+            "veinValue": 312.49999
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Measuring",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:250V:CORR:GAIN? 10.1;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "PAR_Channel1Range",
+            "veinEntityId": 1020,
+            "veinValue": "250V"
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "PAR_Channel2Range",
+            "veinEntityId": 1020,
+            "veinValue": "250V"
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "PAR_Channel3Range",
+            "veinEntityId": 1020,
+            "veinValue": "250V"
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "PAR_Channel7Range",
+            "veinEntityId": 1020,
+            "veinValue": "250V"
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 501,
+            "veinComponentName": "SIG_Ranging",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:250V:CORR:GAIN? 10.1;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:250V:CORR:GAIN? 10.1;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:10A:CORR:GAIN? 10.1;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:10A:CORR:GAIN? 10.1;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:10A:CORR:GAIN? 10.1;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:250V:CORR:GAIN? 10.1;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:0A:CORR:GAIN? 0;",
+            "scpiResponse": "1",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:250V:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:250V:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:250V:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:10A:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:10A:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:10A:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:250V:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:0A:CORR:PHAS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:250V:CORR:OFFS? 10.1;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:250V:CORR:OFFS? 10.1;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:250V:CORR:OFFS? 10.1;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:10A:CORR:OFFS? 10.1;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:10A:CORR:OFFS? 10.1;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:10A:CORR:OFFS? 10.1;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:250V:CORR:OFFS? 10.1;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:0A:CORR:OFFS? 0;",
+            "scpiResponse": "0",
+            "timeMs": 501
+        },
+        {
+            "Am a": "Comment",
+            "comment": "--- Before range change ---",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 1002,
+            "veinComponentName": "PAR_Overload",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 1002,
+            "veinComponentName": "SIG_Ranging",
+            "veinEntityId": 1020,
+            "veinValue": 1
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:RANG 10A;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:RANG 10A;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:RANG 10A;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:RANG 250V;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:RANG 0A;",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:STAT:RES; ",
+            "scpiResponse": "ack",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m0:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m1:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m2:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m3:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m4:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m5:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m6:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "mt310s2d",
+            "scpiCmd": "SENS:m7:STAT? ",
+            "scpiResponse": "0",
+            "timeMs": 1002
+        },
+        {
+            "Am a": "VeinChange",
+            "timeMs": 1002,
+            "veinComponentName": "SIG_Ranging",
+            "veinEntityId": 1020,
+            "veinValue": 0
+        }
+    ]
+}

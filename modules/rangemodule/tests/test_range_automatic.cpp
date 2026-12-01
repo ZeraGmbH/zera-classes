@@ -1,5 +1,6 @@
 #include "test_range_automatic.h"
 #include "demodspvaluesrange.h"
+#include "testsniffer.h"
 #include "vf_client_component_setter.h"
 #include <mocktcpnetworkfactory.h>
 #include <testfactoryi2cctrl.h>
@@ -285,20 +286,34 @@ void test_range_automatic::checkRmsOverload()
     m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "10A");
     m_testRunner->setVfComponent(rangeEntityId, UAUXRangeComponent, "8V");
 
+    TestSniffer sniffer;
+    sniffer.sniffScpiIoServer(m_testRunner->getPcbServer(), TestSniffer::all);
+    //sniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
+    sniffer.sniffVeinChangeValues(m_testRunner->getVeinStorageDb(), QList<int>() << rangeEntityId);
+
+    sniffer.addComment("Before overload");
     fireNewActualValues(6, withoutIaux);
     fireNewActualValues(6, withoutIaux);
     QCOMPARE(m_testRunner->getVfComponent(rangeEntityId, "PAR_Overload"), 0);
     QCOMPARE(m_testRunner->getVfComponent(rangeEntityId, UL1RangeComponent), "8V");
 
+    TimeMachineForTest::getInstance()->processTimers(501);
+
+    sniffer.addComment("Cause overload U");
     fireNewActualValues(10.1, withoutIaux);
     QCOMPARE(m_testRunner->getVfComponent(rangeEntityId, "PAR_Overload"), 1);
 
+    TimeMachineForTest::getInstance()->processTimers(501);
+
+    sniffer.addComment("Before range change");
     m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "250V");
     m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "10A");
     m_testRunner->setVfComponent(rangeEntityId,"PAR_Overload", 0);
     //fireNewActualValues(10.1);
     //fireNewActualValues(10.1);
     QCOMPARE(m_testRunner->getVfComponent(rangeEntityId, "PAR_Overload"), 0);
+
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/checkRmsOverload.json", sniffer.dump(), TEST_SRC_DIR));
 }
 
 void test_range_automatic::enableAndDisableRangeAutomatic()
