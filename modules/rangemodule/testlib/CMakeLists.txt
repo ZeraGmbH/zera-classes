@@ -19,7 +19,6 @@ target_include_directories(rangemodule-testlib
 
 target_link_libraries(rangemodule-testlib
     PUBLIC
-    ${QTX}::Test
     module-service-interfaces-testlib
     Zera::zenuxservicecommon-testlib
     Zera::service-interfaces-testlib

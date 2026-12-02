@@ -65,11 +65,6 @@ void TestSniffer::addComment(const QString &comment)
     m_signalsCollected.append(jsonComment);
 }
 
-const QJsonArray &TestSniffer::getSignalsCollected() const
-{
-    return m_signalsCollected;
-}
-
 QByteArray TestSniffer::dump() const
 {
     QJsonObject json;
@@ -77,9 +72,25 @@ QByteArray TestSniffer::dump() const
     return TestLogHelpers::dump(json);
 }
 
+int TestSniffer::getDspVarWrittenCount() const
+{
+    return m_dspVariablesWritten.count();
+}
+
+float TestSniffer::findDspWriteValue(const QString &dspVarName, int dspChannelNr) const
+{
+    for (int varIdx=0; varIdx<m_dspVariablesWritten.size(); ++varIdx) {
+        if (m_dspVariablesWritten[varIdx].variableName == dspVarName)
+            return m_dspVariablesWritten[varIdx].valuesWritten[dspChannelNr];
+    }
+    qCritical("No DSP write for group: %s found", qPrintable(dspVarName));
+    return qQNaN();
+}
+
 void TestSniffer::clear()
 {
     m_signalsCollected = QJsonArray();
+    m_dspVariablesWritten.clear();
 }
 
 void TestSniffer::onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize, const QString &dspInterfaceInfo)
@@ -98,8 +109,9 @@ void TestSniffer::onDspVariableWrite(const TestDspVarWriteData &dspVar, int limi
     for (int i=0; i<arrMax; ++i)
         values.append(QString::number(dspVar.values[i], 'g', 7).toDouble()); // We cannot add more digits - why exactly???
     jsonDspVar["varValues"] = values;
-
     m_signalsCollected.append(jsonDspVar);
+
+    m_dspVariablesWritten.append(DspVarWrite{dspVar.varName, dspVar.values});
 }
 
 void TestSniffer::onScpiCmdExecutionDone(const QString &scpi, const QString &response, ScpiRecordype type, const QString &serverLabel)

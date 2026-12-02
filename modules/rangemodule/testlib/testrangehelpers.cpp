@@ -21,17 +21,6 @@ void TestRangeHelpers::initCoefficients(const QString &channelMName, const QStri
     QCOMPARE(answer, ZSCPI::scpiAnswer[ZSCPI::ack]);
 }
 
-float TestRangeHelpers::findDspWriteValue(const QSignalSpy &spyDspVarWrite, const QString &dspVarName, int dspChannelNr)
-{
-    for (int i = 0; i < spyDspVarWrite.count(); ++i) {
-        TestDspVarWriteData writtenVarData = spyDspVarWrite.at(i).at(0).value<TestDspVarWriteData>();
-        if (writtenVarData.varName == dspVarName)
-            return writtenVarData.values[dspChannelNr];
-    }
-    qCritical("No DSP write for group: %s found", qPrintable(dspVarName));
-    return 0.0f;
-}
-
 // see AdjDataItem::getCorrection
 float TestRangeHelpers::testPolynom(double x, double coeff0, double coeff1, double coeff2, double coeff3)
 {

@@ -30,8 +30,13 @@ public:
     void addComment(const QString &comment);
 
     // Result
-    const QJsonArray &getSignalsCollected() const;
     QByteArray dump() const;
+    struct DspVarWrite {
+        QString variableName;
+        QVector<float> valuesWritten;
+    };
+    int getDspVarWrittenCount() const;
+    float findDspWriteValue(const QString &dspVarName, int dspChannelNr) const;
 
     void clear();
 
@@ -41,6 +46,7 @@ private:
     void onVeinValueSet(int entityId, const QString &componentName, const QVariant &setValue, const QString &accessLabel);
 
     QJsonArray m_signalsCollected;
+    QList<DspVarWrite> m_dspVariablesWritten;
 };
 
 #endif // TESTSNIFFER_H

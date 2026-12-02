@@ -88,18 +88,19 @@ void test_range_adjustment_correction::gainCorrectionOrder0()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::GAIN, order, coeff0);
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::GAIN, order, coeff0);
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Gain is queried with amplitude rms * preScaling / keeper (= rms here):
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelIl2));
     // Not adjusted channel keeps the default correction (c0 = 1):
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelUl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/gainCorrectionOrder0.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -116,16 +117,17 @@ void test_range_adjustment_correction::gainCorrectionOrder1()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::GAIN, order, coeff1); // UL1 -> 1 + 0.001*x
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::GAIN, order, coeff1); // IL2
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Setting only c1 keeps the default c0 = 1 of the gain correction:
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, coeff1), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, coeff1), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, coeff1), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, coeff1), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/gainCorrectionOrder1.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -142,16 +144,17 @@ void test_range_adjustment_correction::gainCorrectionOrder2()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::GAIN, 2, coeff2); // UL1 -> 1 + 0.001*x^2
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::GAIN, 2, coeff2); // IL2
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, 0.0, coeff2), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, 0.0, coeff2), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelIl2));
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "GAINCORRECTION", DspChannelUl2));
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/gainCorrectionOrder2.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -167,17 +170,18 @@ void test_range_adjustment_correction::phaseCorrectionOrder0()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::PHASE, 0, coeff0); // UL1 -> constant 1.5
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::PHASE, 0, coeff0); // IL2
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Phase is queried with the signal frequency - both channels get the
     // same correction although their rms values differ:
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "PHASECORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "PHASECORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/phaseCorrectionOrder0.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -194,16 +198,17 @@ void test_range_adjustment_correction::phaseCorrectionOrder1()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::PHASE, 1, coeff1); // UL1 -> 0.001*f
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::PHASE, 1, coeff1); // IL2
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "PHASECORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "PHASECORRECTION", DspChannelIl2));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "PHASECORRECTION", DspChannelUl2));
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/phaseCorrectionOrder1.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -220,15 +225,16 @@ void test_range_adjustment_correction::phaseCorrectionOrder2()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::PHASE, 2, coeff2); // UL1 -> 0.0001*f^2
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::PHASE, 2, coeff2); // IL2
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "PHASECORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "PHASECORRECTION", DspChannelIl2));
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/phaseCorrectionOrder2.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -244,17 +250,18 @@ void test_range_adjustment_correction::offsetCorrectionOrder0()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::OFFSET, 0, coeff0); // UL1 -> constant 0.05
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::OFFSET, 0, coeff0); // IL2
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Offset is queried with amplitude rms * preScaling and multiplied with
     // the pre-scaling factor before being written (1 here):
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "OFFSETCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "OFFSETCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/offsetCorrectionOrder0.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -273,15 +280,16 @@ void test_range_adjustment_correction::offsetCorrectionOrder1()
     TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::OFFSET, 1, coeff1); // UL1 -> 0.001*x
     TestRangeHelpers::setCorrectionCoefficient("m4", "10A", TestRangeHelpers::OFFSET, 1, coeff1); // IL2
 
-    QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     TimeMachineObject::feedEventLoop();
 
-    QCOMPARE(spyDspVarWrite.count(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 0.0, coeff1), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "OFFSETCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 0.0, coeff1), TestRangeHelpers::findDspWriteValue(spyDspVarWrite, "OFFSETCORRECTION", DspChannelIl2));
+    QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/offsetCorrectionOrder1.json", sniffer.dump(), TEST_SRC_DIR));
 }
