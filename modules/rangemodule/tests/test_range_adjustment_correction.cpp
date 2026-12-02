@@ -1,4 +1,5 @@
 #include "test_range_adjustment_correction.h"
+#include "taskchannelgetcurrentrange.h"
 #include "testrangehelpers.h"
 #include "demodspvaluesrange.h"
 #include "testsniffer.h"
@@ -6,6 +7,7 @@
 #include <timemachineobject.h>
 #include <timemachinefortest.h>
 #include <timerfactoryqtfortest.h>
+#include <proxy.h>
 #include <QTest>
 
 QTEST_MAIN(test_range_adjustment_correction)
@@ -45,15 +47,37 @@ void test_range_adjustment_correction::init()
     m_sampleDspInterfaceProg = m_testRunner->findDspInterfaceByType(INJECT_RANGE_PROGRAM);
     m_sampleDspInterfaceObserv = m_testRunner->findDspInterfaceByType(INJECT_RANGE_OBSERV);
     m_sampleDspInterfaceAdj = m_testRunner->findDspInterfaceByType(INJECT_RANGE_ADJUST);
+    TestSniffer snifferDsp;
+    snifferDsp.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
 
     m_testRunner->setVfComponent(rangeEntityId, RangeGroupingComponent, 0);
     m_testRunner->setVfComponent(rangeEntityId, RangeAutomaticComponent, 0);
     TestRangeHelpers::initCoefficients("m0", "250V");
     TestRangeHelpers::initCoefficients("m4", "10A");
+
+    static const NetworkConnectionInfo netInfo("127.0.0.1", 6307);
+    m_pcbClient = Zera::Proxy::getInstance()->getConnectionSmart(netInfo, VeinTcp::MockTcpNetworkFactory::create());
+    m_pcbInterface = std::make_shared<Zera::cPCBInterface>();
+    m_pcbInterface->setClientSmart(m_pcbClient);
+    Zera::Proxy::getInstance()->startConnectionSmart(m_pcbClient);
+    TimeMachineObject::feedEventLoop();
+
+    // How can we dump initial GAINCORRECTION2 state?
+    bool allOk = true;
+    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitProg.json", TestLogHelpers::dump(m_sampleDspInterfaceProg->dumpAll()), TEST_SRC_DIR))
+        allOk = false;
+    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitObserv.json", TestLogHelpers::dump(m_sampleDspInterfaceObserv->dumpAll()), TEST_SRC_DIR))
+        allOk = false;
+    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitAdj.json", TestLogHelpers::dump(m_sampleDspInterfaceAdj->dumpAll()), TEST_SRC_DIR))
+        allOk = false;
+    QVERIFY(allOk);
 }
 
 void test_range_adjustment_correction::cleanup()
 {
+    m_pcbInterface.reset();
+    m_pcbClient.reset();
+    TimeMachineObject::feedEventLoop();
     m_testRunner.reset();
     TimeMachineObject::feedEventLoop();
 }
@@ -71,7 +95,6 @@ void test_range_adjustment_correction::testRangeAdjTiming()
     for (int i=0; i<10; ++i) { // 10*100ms
         TimeMachineForTest::getInstance()->processTimers(101);
         fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-        TimeMachineObject::feedEventLoop();
     }
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/testRangeAdjTiming.json", sniffer.dump(), TEST_SRC_DIR)); // -> correction values @ 500ms & 1000ms
 }
@@ -93,7 +116,6 @@ void test_range_adjustment_correction::gainCorrectionOrder0()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Gain is queried with amplitude rms * preScaling / keeper (= rms here):
@@ -122,7 +144,6 @@ void test_range_adjustment_correction::gainCorrectionOrder1()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Setting only c1 keeps the default c0 = 1 of the gain correction:
@@ -149,7 +170,6 @@ void test_range_adjustment_correction::gainCorrectionOrder2()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, 0.0, coeff2), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl1));
@@ -175,7 +195,6 @@ void test_range_adjustment_correction::phaseCorrectionOrder0()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Phase is queried with the signal frequency - both channels get the
@@ -203,7 +222,6 @@ void test_range_adjustment_correction::phaseCorrectionOrder1()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelUl1));
@@ -230,7 +248,6 @@ void test_range_adjustment_correction::phaseCorrectionOrder2()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelUl1));
@@ -255,7 +272,6 @@ void test_range_adjustment_correction::offsetCorrectionOrder0()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Offset is queried with amplitude rms * preScaling and multiplied with
@@ -285,7 +301,6 @@ void test_range_adjustment_correction::offsetCorrectionOrder1()
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
-    TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     QCOMPARE(TestRangeHelpers::testPolynom(100.0, 0.0, coeff1), dspVarSniffer.findFirstDspWriteValue("OFFSETCORRECTION", DspChannelUl1));
@@ -324,40 +339,82 @@ void test_range_adjustment_correction::changeRanges()
     sniffer.addComment("Initial after processTimers");
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
     sniffer.addComment("Initial after fireActualValues");
-    TimeMachineObject::feedEventLoop();
-    sniffer.addComment("Initial after feedEventLoop");
 
     sniffer.addComment("UL1 -> 8V");
     TimeMachineForTest::getInstance()->processTimers(501);
     m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "8V");
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
-    TimeMachineObject::feedEventLoop();
 
     sniffer.addComment("IL1 -> 5A");
     TimeMachineForTest::getInstance()->processTimers(501);
     m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "5A");
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+
+    sniffer.addComment("UL1 -> 250V");
+    TimeMachineForTest::getInstance()->processTimers(501);
+    m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "250V");
+    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+
+    sniffer.addComment("IL1 -> 10A");
+    TimeMachineForTest::getInstance()->processTimers(501);
+    m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "5A");
+    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+
+    sniffer.addComment("UL1 -> 8V");
+    TimeMachineForTest::getInstance()->processTimers(501);
+    m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "8V");
+    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/changeRanges.json", sniffer.dump(), TEST_SRC_DIR));
+}
+
+void test_range_adjustment_correction::rangeChangedByPcbServer()
+{
+    TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::GAIN, 0, 0.1);
+    TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::PHASE, 0, 0.2);
+    TestRangeHelpers::setCorrectionCoefficient("m0", "250V", TestRangeHelpers::OFFSET, 0, 0.3);
+
+    TestRangeHelpers::setCorrectionCoefficient("m0", "8V", TestRangeHelpers::GAIN, 0, 1.1);
+    TestRangeHelpers::setCorrectionCoefficient("m0", "8V", TestRangeHelpers::PHASE, 0, 1.2);
+    TestRangeHelpers::setCorrectionCoefficient("m0", "8V", TestRangeHelpers::OFFSET, 0, 1.3);
+
+    TestSniffer sniffer;
+    sniffer.sniffScpiIoServer(m_testRunner->getPcbServer(), TestSniffer::cmdOnly);
+    sniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
+    sniffer.sniffVeinChangeValues(m_testRunner->getVeinStorageDb(), QList<int>() << rangeEntityId);
+
+    TimeMachineForTest::getInstance()->processTimers(501);
+    sniffer.addComment("Initial actual values");
+    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+
+    TestSniffer dspVarSniffer;
+    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
+
+    sniffer.addComment("Before PCB range change");
+    setRangeByPcbServer("m0", "8V");
+    TimeMachineForTest::getInstance()->processTimers(501);
+    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+    sniffer.addComment("After PCB range change before feedEventLoop");
     TimeMachineObject::feedEventLoop();
+
+    QCOMPARE(getRangeFromPcbServer(), "8V");
+
+
+    sniffer.addComment("UL1 -> 8V again");
+    TimeMachineForTest::getInstance()->processTimers(501);
+    m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "8V");
+    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+    TimeMachineObject::feedEventLoop();
+    QCOMPARE(getRangeFromPcbServer(), "8V");
 
     sniffer.addComment("UL1 -> 250V");
     TimeMachineForTest::getInstance()->processTimers(501);
     m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "250V");
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
     TimeMachineObject::feedEventLoop();
+    QCOMPARE(getRangeFromPcbServer(), "250V");
 
-    sniffer.addComment("IL1 -> 10A");
-    TimeMachineForTest::getInstance()->processTimers(501);
-    m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "5A");
-    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
-    TimeMachineObject::feedEventLoop();
-
-    sniffer.addComment("UL1 -> 8V");
-    TimeMachineForTest::getInstance()->processTimers(501);
-    m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "8V");
-    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
-    TimeMachineObject::feedEventLoop();
-
-    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/changeRanges.json", sniffer.dump(), TEST_SRC_DIR));
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/rangeChangedByPcbServer.json", sniffer.dump(), TEST_SRC_DIR));
 }
 
 
@@ -375,5 +432,20 @@ void test_range_adjustment_correction::fireActualValues(const TestDspInterfacePt
     rangeValues.setRmsPeakDCValue(6, uRms); // m6 / UAUX
     rangeValues.setRmsPeakDCValue(7, 0);    // m7 / IAUX
     dspInterfaceProg->fireActValInterrupt(rangeValues.getDspValues(), /* dummy */ 0);
+    TimeMachineObject::feedEventLoop();
 }
 
+void test_range_adjustment_correction::setRangeByPcbServer(const QString &channelMName, const QString &rangeName)
+{
+    m_pcbInterface->setRange(channelMName, rangeName);
+    TimeMachineObject::feedEventLoop();
+}
+
+QString test_range_adjustment_correction::getRangeFromPcbServer()
+{
+    std::shared_ptr<QString> rangeReceived = std::make_shared<QString>();
+    TaskTemplatePtr getRangeTask = TaskChannelGetCurrentRange::create(m_pcbInterface, "m0", rangeReceived, TRANSACTION_TIMEOUT);
+    getRangeTask->start();
+    TimeMachineObject::feedEventLoop();
+    return *rangeReceived;
+}

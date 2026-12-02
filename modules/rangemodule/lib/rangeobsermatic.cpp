@@ -23,13 +23,13 @@ cRangeObsermatic::cRangeObsermatic(cRangeModule *module,
                                    cObsermaticConfPar& confpar) :
     cModuleActivist(QString("RangeObsermatic / %1").arg(qPrintable(module->getVeinModuleName()))),
     m_pModule(module),
-    m_GroupList(groupList),
-    m_ConfPar(confpar),
     m_dspInterface(m_pModule->getServiceInterfaceFactory()->createDspInterfaceRangeObser(
         m_pModule->getEntityId(),
         m_pModule->getSharedChannelRangeObserver()->getChannelMNames(),
         false /* just for demo COM5003 ref-session - postpone better solution now */)),
-    m_pcbInterface(std::make_shared<Zera::cPCBInterface>())
+    m_pcbInterface(std::make_shared<Zera::cPCBInterface>()),
+    m_GroupList(groupList),
+    m_ConfPar(confpar)
 {
     m_pcbInterface->setClientSuperSmart(m_pModule->getNetworkConfig()->m_pcbServiceConnectionInfo,
                                         m_pModule->getNetworkConfig()->m_tcpNetworkFactory);
@@ -540,6 +540,9 @@ void cRangeObsermatic::onActivationDone()
         connect(rangeMeasChannel, &cRangeMeasChannel::sigRangeSetFinished, this, [=](const QString &rangeName) {
             handleRangeSetFinished(channelIdx, rangeName);
         });
+        connect(rangeMeasChannel, &cRangeMeasChannel::sigRangeChanged, this, [=](const QString &rangeName) {
+            handleRangeChanged(channelIdx, rangeName);
+        });
     }
     // our initial range set from configuration
     setRanges(true);
@@ -747,13 +750,31 @@ void cRangeObsermatic::onVeinPreScalingAnyChange()
 void cRangeObsermatic::handleRangeSetFinished(int channelIdx, const QString &rangeName)
 {
     const QString &channelMName = m_RangeMeasChannelList[channelIdx]->getMName();
-    const QString rangeAlias = ChannelRangeObserver::Range::getAliasFromName(rangeName);
-    m_veinRangeAliasParameterList.at(channelIdx)->setValue(rangeAlias);
+    newRangeToVeinAndConf(channelIdx, rangeName);
 
     if (m_channelMNamesWithPendingRangeChange.remove(channelMName) && m_channelMNamesWithPendingRangeChange.isEmpty()) {
         m_pRangingSignal->setValue(QVariant(0));
         m_nWaitAfterRanging = 1;
     }
+}
+
+void cRangeObsermatic::handleRangeChanged(int channelIdx, const QString &rangeName)
+{
+    // Our changes are handled in handleRangeSetFinished
+    const QString &channelMName = m_RangeMeasChannelList[channelIdx]->getMName();
+    if (m_channelMNamesWithPendingRangeChange.contains(channelMName))
+        return;
+
+    // Most likely changed by others - e.g generator - OR high frequent range set on SCPI (which can be
+    // a matter of non blocking in test)
+    newRangeToVeinAndConf(channelIdx, rangeName);
+}
+
+void cRangeObsermatic::newRangeToVeinAndConf(int channelIdx, const QString &rangeName)
+{
+    const QString rangeAlias = ChannelRangeObserver::Range::getAliasFromName(rangeName);
+    m_veinRangeAliasParameterList.at(channelIdx)->setValue(rangeAlias);
+    m_ConfPar.setCurrentRangeName(channelIdx, rangeName);
 }
 
 void cRangeObsermatic::catchInterfaceAnswer(quint32 msgnr, quint8 reply)

@@ -88,11 +88,6 @@
             "timeMs": 501
         },
         {
-            "Am a": "Comment",
-            "comment": "--- Initial after fireActualValues ---",
-            "timeMs": 501
-        },
-        {
             "Am a": "VeinChange",
             "timeMs": 501,
             "veinComponent": "1020 / SIG_Measuring",
@@ -256,7 +251,7 @@
         },
         {
             "Am a": "Comment",
-            "comment": "--- Initial after feedEventLoop ---",
+            "comment": "--- Initial after fireActualValues ---",
             "timeMs": 501
         },
         {

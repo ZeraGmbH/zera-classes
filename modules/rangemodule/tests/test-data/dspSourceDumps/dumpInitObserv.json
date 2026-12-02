@@ -1,0 +1,18 @@
+{
+    "1-MemGroups": {
+        "SCALEMEM": {
+            "UserMemSize": 0,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "GAINCORRECTION2",
+                    "Segment": "dspInternalSegment",
+                    "Size": 32,
+                    "TypeData": "dspDataTypeFloat"
+                }
+            ]
+        }
+    },
+    "2-CmdList": [
+    ]
+}

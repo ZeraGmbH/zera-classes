@@ -1,0 +1,165 @@
+{
+    "1-MemGroups": {
+        "ActualValues": {
+            "UserMemSize": 25,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "CHXPEAKF",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 8,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "CHXRMSF",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 8,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "FREQF",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 1,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "CHXRAWPEAK",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 8,
+                    "TypeData": "dspDataTypeFloat"
+                }
+            ]
+        },
+        "Parameter": {
+            "UserMemSize": 1,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "TIPAR",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 1,
+                    "TypeData": "dspDataTypeInt"
+                }
+            ]
+        },
+        "TmpData": {
+            "UserMemSize": 85,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "TMP_SAMPLES_SINGLE_1",
+                    "Segment": "moduleGlobalSegment",
+                    "Size": 504,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "MAXRESET",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 32,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "TISTART",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 1,
+                    "TypeData": "dspDataTypeInt"
+                },
+                {
+                    "Name": "CHXPEAK",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 8,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "CHXRMS",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 8,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "FREQ",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 1,
+                    "TypeData": "dspDataTypeFloat"
+                },
+                {
+                    "Name": "FILTER",
+                    "Segment": "moduleLocalSegment",
+                    "Size": 35,
+                    "TypeData": "dspDataTypeFloat"
+                }
+            ]
+        }
+    },
+    "2-CmdList": [
+        "COMMENT(--- Entity 1020 / Cyclic list start ---)",
+        "STARTCHAIN(1,1,0x0101)",
+        "CLEARN(35,FILTER)",
+        "SETVAL(TIPAR,200)",
+        "GETSTIME(TISTART)",
+        "CLKMODE(1)",
+        "DEACTIVATECHAIN(1,0x0101)",
+        "STOPCHAIN(1,0x0101)",
+        "COPYDATA(CH0,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+0)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+0)",
+        "COPYDATA(CH2,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+1)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+1)",
+        "COPYDATA(CH4,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+2)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+2)",
+        "COPYDATA(CH1,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+3)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+3)",
+        "COPYDATA(CH3,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+4)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+4)",
+        "COPYDATA(CH5,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+5)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+5)",
+        "COPYDATA(CH6,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+6)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+6)",
+        "COPYDATA(CH7,0,TMP_SAMPLES_SINGLE_1)",
+        "SETPEAK(TMP_SAMPLES_SINGLE_1,CHXPEAK+7)",
+        "MULCCV(TMP_SAMPLES_SINGLE_1,TMP_SAMPLES_SINGLE_1,CHXRMS+7)",
+        "COPYDU(1,FREQENCY,FREQ)",
+        "AVERAGE1(17,CHXPEAK,FILTER)",
+        "TESTTIMESKIPNEX(TISTART,TIPAR)",
+        "ACTIVATECHAIN(1,0x0102)",
+        "STARTCHAIN(0,1,0x0102)",
+        "GETSTIME(TISTART)",
+        "CMPAVERAGE1(17,FILTER,CHXPEAKF)",
+        "SQRT(CHXRMSF+0,CHXRMSF+0)",
+        "SQRT(CHXRMSF+1,CHXRMSF+1)",
+        "SQRT(CHXRMSF+2,CHXRMSF+2)",
+        "SQRT(CHXRMSF+3,CHXRMSF+3)",
+        "SQRT(CHXRMSF+4,CHXRMSF+4)",
+        "SQRT(CHXRMSF+5,CHXRMSF+5)",
+        "SQRT(CHXRMSF+6,CHXRMSF+6)",
+        "SQRT(CHXRMSF+7,CHXRMSF+7)",
+        "CLEARN(35,FILTER)",
+        "COPYDU(32,MAXIMUMSAMPLE,MAXRESET)",
+        "COPYDU(1,MAXIMUMSAMPLE+0,CHXRAWPEAK+0)",
+        "SETVAL(MAXRESET+0,0.0)",
+        "COPYDU(1,MAXIMUMSAMPLE+2,CHXRAWPEAK+1)",
+        "SETVAL(MAXRESET+2,0.0)",
+        "COPYDU(1,MAXIMUMSAMPLE+4,CHXRAWPEAK+2)",
+        "SETVAL(MAXRESET+4,0.0)",
+        "COPYDU(1,MAXIMUMSAMPLE+1,CHXRAWPEAK+3)",
+        "SETVAL(MAXRESET+1,0.0)",
+        "COPYDU(1,MAXIMUMSAMPLE+3,CHXRAWPEAK+4)",
+        "SETVAL(MAXRESET+3,0.0)",
+        "COPYDU(1,MAXIMUMSAMPLE+5,CHXRAWPEAK+5)",
+        "SETVAL(MAXRESET+5,0.0)",
+        "COPYDU(1,MAXIMUMSAMPLE+6,CHXRAWPEAK+6)",
+        "SETVAL(MAXRESET+6,0.0)",
+        "COPYDU(1,MAXIMUMSAMPLE+7,CHXRAWPEAK+7)",
+        "SETVAL(MAXRESET+7,0.0)",
+        "COPYUD(32,MAXRESET,MAXIMUMSAMPLE)",
+        "DSPINTTRIGGER(0x0,0x0)",
+        "DEACTIVATECHAIN(1,0x0102)",
+        "STOPCHAIN(1,0x0102)"
+    ]
+}

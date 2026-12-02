@@ -24,6 +24,8 @@ cRangeMeasChannel::cRangeMeasChannel(const ChannelRangeObserver::ChannelPtr &cha
         getMName(),
         m_pcbNetworkInfo,
         m_tcpNetworkFactory);
+    connect(m_channelCurrentRangeObserver.get(), &ChannelRangeObserver::ChannelCurrentRange::sigNewRange,
+            this, &cRangeMeasChannel::onRangeChanged);
 
     m_activationMachine.addState(&m_pcbConnectionState);
     m_activationMachine.addState(&m_resetStatusState);
@@ -351,6 +353,18 @@ void cRangeMeasChannel::deactivationDone()
     // and disconnect for our servers afterwards
     disconnect(m_pcbInterface.get(), 0, this, 0);
     emit deactivated();
+}
+
+void cRangeMeasChannel::onRangeChanged(const QString &channelMName, const QString &rangeName, bool ok)
+{
+    Q_UNUSED(channelMName)
+    if (ok) {
+        // We must NOT keep current range: Obsermatic must detect a change by comparing internal conf against
+        // channel value
+        //m_actRangeName = rangeName;
+        emit sigRangeChanged(rangeName);
+    }
+
 }
 
 }
