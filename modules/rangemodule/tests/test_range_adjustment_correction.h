@@ -26,11 +26,17 @@ private slots:
     void offsetCorrectionOrder1();
 
     void changeRanges();
+    void rangeChangedByPcbServer(); // e.g generator
 
 private:
     void fireActualValues(const TestDspInterfacePtr &dspInterfaceProg, double uRms, double iRms, double frequency);
+    void setRangeByPcbServer(const QString &channelMName, const QString &rangeName);
+    QString getRangeFromPcbServer();
 
     std::unique_ptr<ModuleManagerTestRunner> m_testRunner;
+    Zera::ProxyClientPtr m_pcbClient;
+    Zera::PcbInterfacePtr m_pcbInterface;
+
     TestDspInterfacePtr m_sampleDspInterfaceProg;
     TestDspInterfacePtr m_sampleDspInterfaceObserv;
     TestDspInterfacePtr m_sampleDspInterfaceAdj;

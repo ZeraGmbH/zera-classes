@@ -24,6 +24,8 @@ cRangeMeasChannel::cRangeMeasChannel(const ChannelRangeObserver::ChannelPtr &cha
         getMName(),
         m_pcbNetworkInfo,
         m_tcpNetworkFactory);
+    connect(m_channelCurrentRangeObserver.get(), &ChannelRangeObserver::ChannelCurrentRange::sigNewRange,
+            this, &cRangeMeasChannel::onRangeChanged);
 
     m_activationMachine.addState(&m_pcbConnectionState);
     m_activationMachine.addState(&m_resetStatusState);
@@ -284,8 +286,8 @@ void cRangeMeasChannel::catchInterfaceAnswer(quint32 msgnr, quint8 reply, QVaria
         {
         case setmeaschannelrange:
             if (reply == ack) {
-                m_actRangeName = m_nextRangeName;
-                emit sigRangeSetFinished(m_actRangeName); // TODO -> CRO
+                m_actRangeName = m_nextRangeName; // This is a noop: It has been set already in setRange (TODO?)
+                emit sigRangeSetFinished(m_actRangeName);
             }
             else {
                 qWarning("Set range %s on %s failed with %i!",
@@ -355,6 +357,18 @@ void cRangeMeasChannel::deactivationDone()
     // and disconnect for our servers afterwards
     disconnect(m_pcbInterface.get(), 0, this, 0);
     emit deactivated();
+}
+
+void cRangeMeasChannel::onRangeChanged(const QString &channelMName, const QString &rangeName, bool ok)
+{
+    Q_UNUSED(channelMName)
+    if (ok) {
+        // We must NOT keep current range: Obsermatic must detect a change by comparing internal conf against
+        // channel value
+        //m_actRangeName = rangeName;
+        emit sigRangeChanged(rangeName);
+    }
+
 }
 
 }

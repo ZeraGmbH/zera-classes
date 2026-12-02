@@ -1,0 +1,54 @@
+{
+    "1-MemGroups": {
+        "GainCorrection": {
+            "UserMemSize": 0,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "GAINCORRECTION",
+                    "Segment": "dspInternalSegment",
+                    "Size": 32,
+                    "TypeData": "dspDataTypeFloat"
+                }
+            ]
+        },
+        "OffsetCorrection": {
+            "UserMemSize": 0,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "OFFSETCORRECTION",
+                    "Segment": "dspInternalSegment",
+                    "Size": 32,
+                    "TypeData": "dspDataTypeFloat"
+                }
+            ]
+        },
+        "PhaseCorrection": {
+            "UserMemSize": 0,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "PHASECORRECTION",
+                    "Segment": "dspInternalSegment",
+                    "Size": 32,
+                    "TypeData": "dspDataTypeFloat"
+                }
+            ]
+        },
+        "SubDC": {
+            "UserMemSize": 0,
+            "UserMemSizeAligned": 0,
+            "Variables": [
+                {
+                    "Name": "SUBDC",
+                    "Segment": "dspInternalSegment",
+                    "Size": 1,
+                    "TypeData": "dspDataTypeInt"
+                }
+            ]
+        }
+    },
+    "2-CmdList": [
+    ]
+}
