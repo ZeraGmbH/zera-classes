@@ -53,6 +53,7 @@ signals:
     void cmdDone(quint32 cmdnr); // to signal we are ready
     void newRangeList(); // if the channel has read new range list after async. notification
     void sigRangeSetFinished(const QString &rangeName);
+    void sigRangeChanged(const QString &rangeName);
 
 private slots:
     void catchInterfaceAnswer(quint32 msgnr, quint8 reply, QVariant answer);
@@ -64,6 +65,7 @@ private slots:
     void deactivationInit();
     void deactivationDone();
 
+    void onRangeChanged(const QString &channelMName, const QString &rangeName, bool ok);
 private:
     QString findOptimalRange(double actualValue, const QString &actRangeName, qint32 suggestedRangeType, double extraRejectionFactor);
     qint32 suggestTypeForNextRange(const QString &rangeName);
