@@ -30,7 +30,10 @@ public:
     void addComment(const QString &comment);
 
     // Result
+    const QJsonArray &getSignalsCollected() const;
     QByteArray dump() const;
+
+    void clear();
 
 private:
     void onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize);

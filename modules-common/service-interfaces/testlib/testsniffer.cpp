@@ -62,11 +62,21 @@ void TestSniffer::addComment(const QString &comment)
     m_signalsCollected.append(jsonComment);
 }
 
+const QJsonArray &TestSniffer::getSignalsCollected() const
+{
+    return m_signalsCollected;
+}
+
 QByteArray TestSniffer::dump() const
 {
     QJsonObject json;
     json["signals"] = m_signalsCollected;
     return TestLogHelpers::dump(json);
+}
+
+void TestSniffer::clear()
+{
+    m_signalsCollected = QJsonArray();
 }
 
 void TestSniffer::onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize)
