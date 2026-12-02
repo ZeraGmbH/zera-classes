@@ -36,7 +36,7 @@ public:
     void clear();
 
 private:
-    void onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize);
+    void onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize, const QString &dspInterfaceInfo);
     void onScpiCmdExecutionDone(const QString &scpi, const QString &response, ScpiRecordype type, const QString &serverLabel);
     void onVeinValueSet(int entityId, const QString &componentName, const QVariant &setValue, const QString &accessLabel);
 

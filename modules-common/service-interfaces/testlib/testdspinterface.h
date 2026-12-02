@@ -1,6 +1,7 @@
 #ifndef TESTDSPINTERFACE_H
 #define TESTDSPINTERFACE_H
 
+#include "abstractfactoryserviceinterfaces.h"
 #include "testdspvarwritedata.h"
 #include <mockdspinterface.h>
 #include <QJsonObject>
@@ -10,11 +11,12 @@ class TestDspInterface : public MockDspInterface
 {
     Q_OBJECT
 public:
-    explicit TestDspInterface(const QStringList &valueNamesList, int entityId);
+    explicit TestDspInterface(const QStringList &valueNamesList, int entityId, DspInterfaceInjectableTypes injectType);
     void setClientSmart(const Zera::ProxyClientPtr &client) override;
 
     quint32 dspMemoryWrite(DspVarGroupClientInterface* varGroup) override;
 
+    QString getInterfaceTypeInfo() const;
     QStringList getValueList();
     QJsonObject dumpAll(bool dumpVarWrite = false);
     QJsonObject dumpMemoryGroups();
@@ -31,6 +33,7 @@ private:
     QString dspVarSegmentToJson(int segment);
     bool checkDspVar(DspVarClientInterface* dspVar);
 
+    DspInterfaceInjectableTypes m_injectType;
     QStringList m_valueNamesList;
     struct TVarsWritten {
         int transcationCount;

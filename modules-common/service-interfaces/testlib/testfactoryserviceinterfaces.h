@@ -5,23 +5,6 @@
 #include "testdspinterface.h"
 #include <QMap>
 
-enum DspInterfaceInjectableTypes {
-    INJECT_NOT_SUPPORTED,
-
-    INJECT_RANGE_PROGRAM,
-    INJECT_RANGE_OBSERV,
-    INJECT_RANGE_ADJUST,
-    INJECT_RMS,
-    INJECT_DFT,
-    INJECT_FFT,
-    INJECT_SUPER,
-    INJECT_REFERENCE_PROGRAM,
-    INJECT_REFERENCE_ADJUST,
-    INJECT_POWER1,
-    INJECT_OSCI,
-    INJECT_THD
-};
-
 class TestFactoryServiceInterfaces : public AbstractFactoryServiceInterfaces
 {
 public:

@@ -6,16 +6,19 @@
 
 void TestSniffer::sniffDspVarWrites(const QList<TestDspInterfacePtr> &testDspInterfaces, int limitVarSize)
 {
-    for (const TestDspInterfacePtr &interface : testDspInterfaces)
+    for (const TestDspInterfacePtr &interface : testDspInterfaces) {
+        const QString dspInterfaceInfo = interface->getInterfaceTypeInfo();
         connect(interface.get(), &TestDspInterface::sigDspVarWrite, this, [=](const TestDspVarWriteData &dspVar) {
-            onDspVariableWrite(dspVar, limitVarSize);
+            onDspVariableWrite(dspVar, limitVarSize, dspInterfaceInfo);
         });
+    }
 }
 
 void TestSniffer::sniffDspVarWrites(const TestDspInterfacePtr &testDspInterface, int limitVarSize)
 {
     connect(testDspInterface.get(), &TestDspInterface::sigDspVarWrite, this, [=](const TestDspVarWriteData &dspVar) {
-        onDspVariableWrite(dspVar, limitVarSize);
+        const QString dspInterfaceInfo = testDspInterface->getInterfaceTypeInfo();
+        onDspVariableWrite(dspVar, limitVarSize, dspInterfaceInfo);
     });
 }
 
@@ -79,10 +82,10 @@ void TestSniffer::clear()
     m_signalsCollected = QJsonArray();
 }
 
-void TestSniffer::onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize)
+void TestSniffer::onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize, const QString &dspInterfaceInfo)
 {
     QJsonObject jsonDspVar;
-    jsonDspVar["Am a"] = "DspVarWrite";
+    jsonDspVar["Am a"] = "DspVarWrite @ " + dspInterfaceInfo;
     jsonDspVar["varName"] = dspVar.varName;
     jsonDspVar["timeMs"] = TimeMachineForTest::getInstance()->getCurrentTimeMs();
     jsonDspVar["transActionNo"] = dspVar.transactionCount;

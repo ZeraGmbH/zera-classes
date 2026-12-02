@@ -2,8 +2,9 @@
 #include <dspinterface_p.h>
 #include <dspvarresolver.h>
 
-TestDspInterface::TestDspInterface(const QStringList &valueNamesList, int entityId) :
+TestDspInterface::TestDspInterface(const QStringList &valueNamesList, int entityId, DspInterfaceInjectableTypes injectType) :
     MockDspInterface(entityId),
+    m_injectType(injectType),
     m_valueNamesList(valueNamesList)
 {
 }
@@ -65,6 +66,11 @@ quint32 TestDspInterface::dspMemoryWrite(DspVarGroupClientInterface *varGroup)
     }
     m_transactionCount++;
     return sendCmdResponse("");
+}
+
+QString TestDspInterface::getInterfaceTypeInfo() const
+{
+    return stringifyDspInterfaceInjectableTypes(m_injectType);
 }
 
 QStringList TestDspInterface::getValueList()

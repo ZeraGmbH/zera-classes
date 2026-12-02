@@ -188,7 +188,7 @@ Zera::DspInterfacePtr TestFactoryServiceInterfaces::createDspInterfaceCommon(int
                                                                              const QStringList &valueChannelList)
 {
     Q_UNUSED(interruptNoHandled)
-    TestDspInterfacePtr dspInterface = std::make_shared<TestDspInterface>(valueChannelList, entityId);
+    TestDspInterfacePtr dspInterface = std::make_shared<TestDspInterface>(valueChannelList, entityId, injectType);
     m_dspInterfaces[entityId][injectType] = dspInterface;
     return dspInterface;
 }

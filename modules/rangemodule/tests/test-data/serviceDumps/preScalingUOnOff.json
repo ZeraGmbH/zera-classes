@@ -7,7 +7,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule observer",
             "timeMs": 501,
             "transActionNo": 1,
             "varName": "GAINCORRECTION2",
@@ -137,7 +137,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 501,
             "transActionNo": 1,
             "varName": "GAINCORRECTION",
@@ -147,7 +147,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 501,
             "transActionNo": 2,
             "varName": "PHASECORRECTION",
@@ -157,7 +157,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 501,
             "transActionNo": 3,
             "varName": "OFFSETCORRECTION",
@@ -179,7 +179,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule observer",
             "timeMs": 1002,
             "transActionNo": 2,
             "varName": "GAINCORRECTION2",
@@ -213,7 +213,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule observer",
             "timeMs": 1002,
             "transActionNo": 3,
             "varName": "GAINCORRECTION2",
@@ -271,7 +271,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 1002,
             "transActionNo": 4,
             "varName": "GAINCORRECTION",
@@ -281,7 +281,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 1002,
             "transActionNo": 5,
             "varName": "PHASECORRECTION",
@@ -291,7 +291,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 1002,
             "transActionNo": 6,
             "varName": "OFFSETCORRECTION",
@@ -319,7 +319,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule observer",
             "timeMs": 1503,
             "transActionNo": 4,
             "varName": "GAINCORRECTION2",
@@ -377,7 +377,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 1503,
             "transActionNo": 7,
             "varName": "GAINCORRECTION",
@@ -387,7 +387,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 1503,
             "transActionNo": 8,
             "varName": "PHASECORRECTION",
@@ -397,7 +397,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 1503,
             "transActionNo": 9,
             "varName": "OFFSETCORRECTION",
@@ -419,7 +419,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule observer",
             "timeMs": 2004,
             "transActionNo": 5,
             "varName": "GAINCORRECTION2",
@@ -447,7 +447,7 @@
             "veinValue": 1
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 2004,
             "transActionNo": 10,
             "varName": "GAINCORRECTION",
@@ -457,7 +457,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 2004,
             "transActionNo": 11,
             "varName": "PHASECORRECTION",
@@ -467,7 +467,7 @@
             ]
         },
         {
-            "Am a": "DspVarWrite",
+            "Am a": "DspVarWrite @ Rangemodule adjustment",
             "timeMs": 2004,
             "transActionNo": 12,
             "varName": "OFFSETCORRECTION",
