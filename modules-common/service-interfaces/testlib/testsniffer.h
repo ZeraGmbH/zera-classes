@@ -10,35 +10,36 @@ class TestSniffer : public QObject
 {
     Q_OBJECT
 public:
-    // DSP var write
+    // ----- What to sniff -----
     void sniffDspVarWrites(const QList<TestDspInterfacePtr> &testDspInterfaces, int limitVarSize=0);
-    void sniffDspVarWrites(const TestDspInterfacePtr &testDspInterface, int limitVarSize=0);
 
     enum ScpiRecordype {
         queryOnly,
         cmdOnly,
         all
     };
-    // Server SCPI
     void sniffScpiIoServer(ScpiConnection* server, ScpiRecordype type, const QString &serverLabel = "mt310s2d");
 
-    // Vein
-    void sniffVeinSetValues(VeinStorage::AbstractDatabase* veinStorage, const QList<int> &entities);
+    void sniffVeinTouchValues(VeinStorage::AbstractDatabase* veinStorage, const QList<int> &entities);
     void sniffVeinChangeValues(VeinStorage::AbstractDatabase* veinStorage, const QList<int> &entities);
 
-    // Comment
+    // To add sections for analysis
     void addComment(const QString &comment);
 
-    // Result
-    QByteArray dump() const;
-    struct DspVarWrite {
-        QString variableName;
-        QVector<float> valuesWritten;
-    };
-    int getDspVarWrittenCount() const;
-    float findDspWriteValue(const QString &dspVarName, int dspChannelNr) const;
 
-    void clear();
+    // ----- Results -----
+    void clear(); // remove?
+    QByteArray dump() const; // JSON / all
+
+    int getDspVarWrittenCount() const;
+
+    // Test specific DSP var writes
+    float findFirstDspWriteValue(const QString &dspVarName, int dspChannelNr) const;
+    struct DspVarValue {
+        float channelvalueWritten;
+        int timeMs;
+    };
+    QList<DspVarValue> findAllDspWriteValues(const QString &dspVarName, int dspChannelNr) const;
 
 private:
     void onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize, const QString &dspInterfaceInfo);
@@ -46,6 +47,11 @@ private:
     void onVeinValueSet(int entityId, const QString &componentName, const QVariant &setValue, const QString &accessLabel);
 
     QJsonArray m_signalsCollected;
+    struct DspVarWrite {
+        QString variableName;
+        QVector<float> valuesWritten;
+        int timeMs;
+    };
     QList<DspVarWrite> m_dspVariablesWritten;
 };
 

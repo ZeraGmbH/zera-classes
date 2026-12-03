@@ -88,7 +88,7 @@ void test_range_scaling_factors::preScalingUOnOff()
 
     m_testRunner->setVfComponent(rangeEntityId, "PAR_PreScalingEnabledGroup0", false); // Just to make sure...
     fireActualValues(m_sampleDspInterfaceProg, unscaledU, unscaledI, 50);
-    float gainUScaledInitial = snifferDspVarWriteInitial.findDspWriteValue("GAINCORRECTION", DspChannelUl1);
+    float gainUScaledInitial = snifferDspVarWriteInitial.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl1);
 
     // prescale on
     TimeMachineForTest::getInstance()->processTimers(501);
@@ -97,7 +97,7 @@ void test_range_scaling_factors::preScalingUOnOff()
     m_testRunner->setVfComponent(rangeEntityId, "PAR_PreScalingGroup0", "2/1*(1)");
     m_testRunner->setVfComponent(rangeEntityId, "PAR_PreScalingEnabledGroup0", true);
     fireActualValues(m_sampleDspInterfaceProg, unscaledU*2, unscaledI, 50); // we scale U only
-    float gainUScaledOn = snifferDspVarWriteOn.findDspWriteValue("GAINCORRECTION", DspChannelUl1);
+    float gainUScaledOn = snifferDspVarWriteOn.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl1);
 
     // prescale off
     TimeMachineForTest::getInstance()->processTimers(501);
@@ -106,7 +106,7 @@ void test_range_scaling_factors::preScalingUOnOff()
 
     m_testRunner->setVfComponent(rangeEntityId, "PAR_PreScalingEnabledGroup0", false);
     fireActualValues(m_sampleDspInterfaceProg, unscaledU, unscaledI, 50);
-    float gainUScaledOff = snifferDspVarWriteOff.findDspWriteValue("GAINCORRECTION", DspChannelUl1);
+    float gainUScaledOff = snifferDspVarWriteOff.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl1);
     double gainUexpected = TestRangeHelpers::testPolynom(unscaledU, 1, coeff1);
 
     // prescale off change value (in dump focus on SIG_Ranging)

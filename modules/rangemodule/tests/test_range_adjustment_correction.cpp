@@ -97,10 +97,10 @@ void test_range_adjustment_correction::gainCorrectionOrder0()
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Gain is queried with amplitude rms * preScaling / keeper (= rms here):
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelIl2));
     // Not adjusted channel keeps the default correction (c0 = 1):
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/gainCorrectionOrder0.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -126,8 +126,8 @@ void test_range_adjustment_correction::gainCorrectionOrder1()
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Setting only c1 keeps the default c0 = 1 of the gain correction:
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, coeff1), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, coeff1), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, coeff1), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, coeff1), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/gainCorrectionOrder1.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -152,9 +152,9 @@ void test_range_adjustment_correction::gainCorrectionOrder2()
     TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelIl2));
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), dspVarSniffer.findDspWriteValue("GAINCORRECTION", DspChannelUl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0, 0.0, coeff2), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 1.0, 0.0, coeff2), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 1.0), dspVarSniffer.findFirstDspWriteValue("GAINCORRECTION", DspChannelUl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/gainCorrectionOrder2.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -180,8 +180,8 @@ void test_range_adjustment_correction::phaseCorrectionOrder0()
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Phase is queried with the signal frequency - both channels get the
     // same correction although their rms values differ:
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, coeff0), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/phaseCorrectionOrder0.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -206,9 +206,9 @@ void test_range_adjustment_correction::phaseCorrectionOrder1()
     TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelIl2));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, coeff1), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelUl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/phaseCorrectionOrder1.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -233,8 +233,8 @@ void test_range_adjustment_correction::phaseCorrectionOrder2()
     TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), dspVarSniffer.findDspWriteValue("PHASECORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(50.0, 0.0, 0.0, coeff2), dspVarSniffer.findFirstDspWriteValue("PHASECORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/phaseCorrectionOrder2.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -260,8 +260,8 @@ void test_range_adjustment_correction::offsetCorrectionOrder0()
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
     // Offset is queried with amplitude rms * preScaling and multiplied with
     // the pre-scaling factor before being written (1 here):
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, coeff0), dspVarSniffer.findFirstDspWriteValue("OFFSETCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, coeff0), dspVarSniffer.findFirstDspWriteValue("OFFSETCORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/offsetCorrectionOrder0.json", sniffer.dump(), TEST_SRC_DIR));
 }
@@ -288,8 +288,8 @@ void test_range_adjustment_correction::offsetCorrectionOrder1()
     TimeMachineObject::feedEventLoop();
 
     QCOMPARE(dspVarSniffer.getDspVarWrittenCount(), 3);
-    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelUl1));
-    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 0.0, coeff1), dspVarSniffer.findDspWriteValue("OFFSETCORRECTION", DspChannelIl2));
+    QCOMPARE(TestRangeHelpers::testPolynom(100.0, 0.0, coeff1), dspVarSniffer.findFirstDspWriteValue("OFFSETCORRECTION", DspChannelUl1));
+    QCOMPARE(TestRangeHelpers::testPolynom(5.0, 0.0, coeff1), dspVarSniffer.findFirstDspWriteValue("OFFSETCORRECTION", DspChannelIl2));
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/offsetCorrectionOrder1.json", sniffer.dump(), TEST_SRC_DIR));
 }

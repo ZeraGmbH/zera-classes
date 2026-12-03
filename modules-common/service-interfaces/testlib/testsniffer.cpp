@@ -14,14 +14,6 @@ void TestSniffer::sniffDspVarWrites(const QList<TestDspInterfacePtr> &testDspInt
     }
 }
 
-void TestSniffer::sniffDspVarWrites(const TestDspInterfacePtr &testDspInterface, int limitVarSize)
-{
-    connect(testDspInterface.get(), &TestDspInterface::sigDspVarWrite, this, [=](const TestDspVarWriteData &dspVar) {
-        const QString dspInterfaceInfo = testDspInterface->getInterfaceTypeInfo();
-        onDspVariableWrite(dspVar, limitVarSize, dspInterfaceInfo);
-    });
-}
-
 void TestSniffer::sniffScpiIoServer(ScpiConnection *server, ScpiRecordype type, const QString &serverLabel)
 {
     connect(server, &ScpiConnection::sigNotifyScpiIo, this, [=](const QString &scpi, const QString &response) {
@@ -29,7 +21,7 @@ void TestSniffer::sniffScpiIoServer(ScpiConnection *server, ScpiRecordype type, 
     });
 }
 
-void TestSniffer::sniffVeinSetValues(VeinStorage::AbstractDatabase *veinStorage, const QList<int> &entities)
+void TestSniffer::sniffVeinTouchValues(VeinStorage::AbstractDatabase *veinStorage, const QList<int> &entities)
 {
     for (int entityId : entities) {
         const QStringList componentNames = veinStorage->getComponentList(entityId);
@@ -77,7 +69,7 @@ int TestSniffer::getDspVarWrittenCount() const
     return m_dspVariablesWritten.count();
 }
 
-float TestSniffer::findDspWriteValue(const QString &dspVarName, int dspChannelNr) const
+float TestSniffer::findFirstDspWriteValue(const QString &dspVarName, int dspChannelNr) const
 {
     for (int varIdx=0; varIdx<m_dspVariablesWritten.size(); ++varIdx) {
         if (m_dspVariablesWritten[varIdx].variableName == dspVarName)
@@ -85,6 +77,19 @@ float TestSniffer::findDspWriteValue(const QString &dspVarName, int dspChannelNr
     }
     qCritical("No DSP write for group: %s found", qPrintable(dspVarName));
     return qQNaN();
+}
+
+QList<TestSniffer::DspVarValue> TestSniffer::findAllDspWriteValues(const QString &dspVarName, int dspChannelNr) const
+{
+    QList<DspVarValue> valuesFound;
+    for (int varIdx=0; varIdx<m_dspVariablesWritten.size(); ++varIdx) {
+        if (m_dspVariablesWritten[varIdx].variableName == dspVarName) {
+            const DspVarWrite &var = m_dspVariablesWritten[varIdx];
+            const float &value = var.valuesWritten[dspChannelNr];
+            valuesFound.append(DspVarValue{value, var.timeMs});
+        }
+    }
+    return valuesFound;
 }
 
 void TestSniffer::clear()
@@ -96,9 +101,10 @@ void TestSniffer::clear()
 void TestSniffer::onDspVariableWrite(const TestDspVarWriteData &dspVar, int limitVarSize, const QString &dspInterfaceInfo)
 {
     QJsonObject jsonDspVar;
+    int timeMs = TimeMachineForTest::getInstance()->getCurrentTimeMs();
     jsonDspVar["Am a"] = "DspVarWrite @ " + dspInterfaceInfo;
     jsonDspVar["varName"] = dspVar.varName;
-    jsonDspVar["timeMs"] = TimeMachineForTest::getInstance()->getCurrentTimeMs();
+    jsonDspVar["timeMs"] = timeMs;
     jsonDspVar["transActionNo"] = dspVar.transactionCount;
 
     QJsonArray values;
@@ -111,7 +117,7 @@ void TestSniffer::onDspVariableWrite(const TestDspVarWriteData &dspVar, int limi
     jsonDspVar["varValues"] = values;
     m_signalsCollected.append(jsonDspVar);
 
-    m_dspVariablesWritten.append(DspVarWrite{dspVar.varName, dspVar.values});
+    m_dspVariablesWritten.append(DspVarWrite{dspVar.varName, dspVar.values, timeMs});
 }
 
 void TestSniffer::onScpiCmdExecutionDone(const QString &scpi, const QString &response, ScpiRecordype type, const QString &serverLabel)
