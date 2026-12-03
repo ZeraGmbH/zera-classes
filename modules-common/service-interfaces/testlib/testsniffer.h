@@ -26,14 +26,12 @@ public:
     // To add sections for analysis
     void addComment(const QString &comment);
 
-
     // ----- Results -----
-    void clear(); // remove?
+    void clear();
     QByteArray dump() const; // JSON / all
 
+    // Test DSP var writes precisely
     int getDspVarWrittenCount() const;
-
-    // Test specific DSP var writes
     float findFirstDspWriteValue(const QString &dspVarName, int dspChannelNr) const;
     struct DspVarValue {
         float channelvalueWritten;
