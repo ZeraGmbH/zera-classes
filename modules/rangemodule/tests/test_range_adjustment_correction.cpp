@@ -62,13 +62,13 @@ void test_range_adjustment_correction::init()
     Zera::Proxy::getInstance()->startConnectionSmart(m_pcbClient);
     TimeMachineObject::feedEventLoop();
 
-    // How can we dump initial GAINCORRECTION2 state?
     bool allOk = true;
-    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitProg.json", TestLogHelpers::dump(m_sampleDspInterfaceProg->dumpAll()), TEST_SRC_DIR))
+    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitProg.json", TestLogHelpers::dump(m_sampleDspInterfaceProg->dumpAll(true)), TEST_SRC_DIR))
         allOk = false;
-    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitObserv.json", TestLogHelpers::dump(m_sampleDspInterfaceObserv->dumpAll()), TEST_SRC_DIR))
+    // Focus on SCALEMEM:GAINCORRECTION2
+    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitObserv.json", TestLogHelpers::dump(m_sampleDspInterfaceObserv->dumpAll(true)), TEST_SRC_DIR))
         allOk = false;
-    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitAdj.json", TestLogHelpers::dump(m_sampleDspInterfaceAdj->dumpAll()), TEST_SRC_DIR))
+    if (!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpInitAdj.json", TestLogHelpers::dump(m_sampleDspInterfaceAdj->dumpAll(true)), TEST_SRC_DIR))
         allOk = false;
     QVERIFY(allOk);
 }
