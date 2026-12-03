@@ -60,8 +60,7 @@ void test_range_module_regression::checkActualValueCount()
     QCOMPARE(sampleDspInterfaceProg->getValueList().size(), rangeChannelCount);
 
     bool allOk = true;
-    // dumping SCALEMEM:GAINCORRECTION2 does not seem reproducable yet
-    QString obsermaticDumped = TestLogHelpers::dump(sampleDspInterfaceObser->dumpAll());
+    QString obsermaticDumped = TestLogHelpers::dump(sampleDspInterfaceObser->dumpAll(true));
     if(!TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpObsermatic.json", obsermaticDumped, TEST_SRC_DIR))
         allOk = false;
 

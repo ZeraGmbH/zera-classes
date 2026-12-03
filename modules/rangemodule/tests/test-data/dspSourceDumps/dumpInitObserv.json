@@ -14,5 +14,39 @@
         }
     },
     "2-CmdList": [
-    ]
+    ],
+    "3-VarsWritten": {
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2": 5.66244e-05,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0001": 3.12733e-06,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0002": 5.66244e-05,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0003": 3.12733e-06,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0004": 5.66244e-05,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0005": 3.12733e-06,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0006": 5.66244e-05,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0007": 3.12733e-19,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0008": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0009": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0010": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0011": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0012": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0013": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0014": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0015": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0016": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0017": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0018": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0019": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0020": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0021": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0022": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0023": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0024": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0025": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0026": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0027": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0028": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0029": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0030": 0,
+        "WriteNo: 0000 / Handle:Variable: SCALEMEM:GAINCORRECTION2+0031": 0
+    }
 }
