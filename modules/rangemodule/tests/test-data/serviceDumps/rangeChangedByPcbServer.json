@@ -169,7 +169,7 @@
         },
         {
             "Am a": "Comment",
-            "comment": "--- Before PCB range change ---",
+            "comment": "--- PCB UL1 -> 8V ---",
             "timeMs": 501
         },
         {
@@ -292,12 +292,7 @@
         },
         {
             "Am a": "Comment",
-            "comment": "--- After PCB range change before feedEventLoop ---",
-            "timeMs": 1002
-        },
-        {
-            "Am a": "Comment",
-            "comment": "--- UL1 -> 8V again ---",
+            "comment": "--- RangeModule UL1 -> 8V again ---",
             "timeMs": 1002
         },
         {
@@ -362,7 +357,7 @@
         },
         {
             "Am a": "Comment",
-            "comment": "--- UL1 -> 250V ---",
+            "comment": "--- RangeModule UL1 -> 250V ---",
             "timeMs": 1503
         },
         {

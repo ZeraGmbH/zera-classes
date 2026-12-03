@@ -92,7 +92,7 @@ void test_range_adjustment_correction::testRangeAdjTiming()
 
     QSignalSpy spyDspVarWrite(m_sampleDspInterfaceAdj.get(), &TestDspInterface::sigDspVarWrite);
     // m_AdjustTimer -> adjustPrepare() -> m_bAdjustTrigger = true => ActionHandler starts m_adjustMachine -> starts m_writeCorrectionDSPMachine
-    for (int i=0; i<10; ++i) { // 10*100ms
+    for (int i=0; i<10; ++i) { // 10*101ms
         TimeMachineForTest::getInstance()->processTimers(101);
         fireActualValues(m_sampleDspInterfaceProg, 100, 5, 50);
     }
@@ -382,37 +382,81 @@ void test_range_adjustment_correction::rangeChangedByPcbServer()
     sniffer.sniffScpiIoServer(m_testRunner->getPcbServer(), TestSniffer::cmdOnly);
     sniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
     sniffer.sniffVeinChangeValues(m_testRunner->getVeinStorageDb(), QList<int>() << rangeEntityId);
+    TestSniffer snifferScoped;
+    snifferScoped.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
 
     TimeMachineForTest::getInstance()->processTimers(501);
     sniffer.addComment("Initial actual values");
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
 
-    TestSniffer dspVarSniffer;
-    dspVarSniffer.sniffDspVarWrites(m_testRunner->findAllDspInterfaceByEntityId(rangeEntityId), channelCountInpected);
 
-    sniffer.addComment("Before PCB range change");
+    sniffer.addComment("PCB UL1 -> 8V");
+    snifferScoped.clear();
     setRangeByPcbServer("m0", "8V");
     TimeMachineForTest::getInstance()->processTimers(501);
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
-    sniffer.addComment("After PCB range change before feedEventLoop");
-    TimeMachineObject::feedEventLoop();
 
+    // PCB range state as expected?
     QCOMPARE(getRangeFromPcbServer(), "8V");
+    // correction values written as expected?
+    QList<TestSniffer::DspVarValue> correctionsWritten;
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.1));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("PHASECORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.2));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("OFFSETCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.3));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION2", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1); // just check count - we have no formula in tests yet => trust values in total dump below
 
 
-    sniffer.addComment("UL1 -> 8V again");
+    sniffer.addComment("RangeModule UL1 -> 8V again");
+    snifferScoped.clear();
     TimeMachineForTest::getInstance()->processTimers(501);
     m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "8V");
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
     TimeMachineObject::feedEventLoop();
-    QCOMPARE(getRangeFromPcbServer(), "8V");
 
-    sniffer.addComment("UL1 -> 250V");
+    // PCB range state as expected?
+    QCOMPARE(getRangeFromPcbServer(), "8V");
+    // correction values written as expected? (whatever the expectation is here..)
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.1));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("PHASECORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.2));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("OFFSETCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.3));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION2", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 0); // ... OK
+
+
+    sniffer.addComment("RangeModule UL1 -> 250V");
+    snifferScoped.clear();
     TimeMachineForTest::getInstance()->processTimers(501);
     m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "250V");
     fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
     TimeMachineObject::feedEventLoop();
+
+    // PCB range state as expected?
     QCOMPARE(getRangeFromPcbServer(), "250V");
+    // correction values written as expected?
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(0.1));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("PHASECORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(0.2));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("OFFSETCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(0.3));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION2", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1); // just check count - we have no formula in tests yet => trust values in total dump below
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/rangeChangedByPcbServer.json", sniffer.dump(), TEST_SRC_DIR));
 }
