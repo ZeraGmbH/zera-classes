@@ -175,7 +175,7 @@ private:
 
     // Some decisions - we have enough of configration params around
     static constexpr quint32 m_nActualizeIntervallLowFreq = 500;
-    static constexpr quint32 m_nActualizeIntervallHighFreq = 50;
+    static constexpr quint32 m_nActualizeIntervallHighFreq = 500;
 };
 
 #endif // SEMSPMMODULEMEASPROGRAM_H
