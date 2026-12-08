@@ -10,9 +10,12 @@ void UInt32BitExpander::resetForNextPeriod()
 
 void UInt32BitExpander::setActual32(quint32 value)
 {
-    if (m_elapsedTimerForStartPeriod->getElapsedMs() >= SafeDelayBeforFirstWraparound)
-        if (value < m_actualLower)
+    if (m_elapsedTimerForStartPeriod->getElapsedMs() >= SafeDelayBeforFirstWraparound) {
+        if (value < m_actualLower) {
             m_actualUpper++;
+            qInfo("Upper 32bit updated. Last %u / Next %u", m_actualLower, value);
+        }
+    }
     m_actualLower = value;
 }
 
