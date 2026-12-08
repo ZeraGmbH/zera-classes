@@ -382,10 +382,8 @@ void SemSpmModuleMeasProgram::catchInterfaceAnswer(quint32 msgnr, quint8 reply, 
                     if(m_bMeasurementRunning && !m_finalResultStateMachine.isRunning()) {
                         bool valueOK;
                         quint32 value = answer.toUInt(&valueOK);
-                        if (!valueOK) {
+                        if (!valueOK)
                             qWarning("Actual energy value cannot be converted: %s", qPrintable(answer.toString()));
-                            return;
-                        }
                         m_uint32BitExpander.setActual32(value);
                         const double unitFactor = m_semSpmFunctions->getUnitFactorHash()[m_pInputUnitPar->getValue().toString()]; // 1 / kilo / Mega
                         m_fEnergy = UInt32BitExpander::uint64ToDbl(m_uint32BitExpander.getActualExpanded64()) / (m_pRefConstantPar->getValue().toDouble() * unitFactor);
