@@ -610,7 +610,7 @@ void SemSpmModuleMeasProgram::updateDemoMeasurementResults()
     setStatus(ECALCSTATUS::READY); //still need more thoughts on this
 
     quint32 randVal = rand() % 10;
-    m_uint32BitExpander.setFinal32(randVal); //random value between 0 and 9
+    m_uint32BitExpander.setActual32(randVal); //random value between 0 and 9
     m_fTimeSecondsFinal = rand() % 10 +1; //random value between 1 and 10
     m_pRefConstantPar->setValue(3600000);
     setEMResult(); // Demo (for search)

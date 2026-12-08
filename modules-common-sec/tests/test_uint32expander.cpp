@@ -122,498 +122,66 @@ void test_uint32expander::doubleLimits()
     QCOMPARE(d1 , 9007199254740992.0);
 }
 
-void test_uint32expander::actEqualFinalNoOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(42);
-    expander.setFinal32(42);
-
-    QCOMPARE(expander.getActualExpanded64(), 42);
-    QCOMPARE(expander.getFinalExpanded64(), 42);
-}
-
-void test_uint32expander::actEqualFinalWithOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    expander.setActual32(42);
-    expander.setFinal32(42);
-
-    const quint64 expected = (1ULL << 32) + 42;
-    QCOMPARE(expander.getActualExpanded64(), expected);
-    QCOMPARE(expander.getFinalExpanded64(), expected);
-}
-
-void test_uint32expander::actLessThanFinalNoOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(40);
-    expander.setFinal32(42);
-
-    QCOMPARE(expander.getActualExpanded64(), 40);
-    QCOMPARE(expander.getFinalExpanded64(), 42);
-}
-
-void test_uint32expander::actLessThanFinalWithOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(5000);
-    expander.setActual32(40);
-    expander.setFinal32(42);
-
-    const quint64 expectedActual = (1ULL << 32) + 40;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) + 42;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::actLargerThanFinalNoOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(42);
-    expander.setFinal32(40);
-
-    QCOMPARE(expander.getActualExpanded64(), 42);
-    QCOMPARE(expander.getFinalExpanded64(), 40);
-}
-
-void test_uint32expander::actLargerThanFinalWithOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(5000);
-    expander.setActual32(42);
-    expander.setFinal32(40);
-
-    const quint64 expectedActual = (1ULL << 32) + 42;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) + 40;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::actLessThanOverflowFinal()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    expander.setFinal32(0);
-
-    const quint64 expectedActual = (1ULL << 32) - 1;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32);
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::actLargerThanOverflowFinal()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(42);
-    expander.setActual32(0);
-    expander.setFinal32((1ULL << 32)-1);
-
-    const quint64 expectedActual = (1ULL << 32);
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32)-1;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActOnlyNoOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(42);
-
-    const quint64 expectedActual = 42;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = 0;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActFinalActNoOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32(42);
-    expander.setFinal32(43);
-    expander.setActual32(44);
-
-    const quint64 expectedActual = 44;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = 43;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setFinalActFinalNoOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setFinal32(42);
-    expander.setActual32(43);
-    expander.setFinal32(44);
-
-    const quint64 expectedActual = 43;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = 44;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActOnlyWithOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    expander.setActual32(42);
-
-    const quint64 expectedActual = (1ULL << 32) + 42;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32);
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActFinalWithOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    expander.setFinal32(43);
-
-    const quint64 expectedActual = (1ULL << 32)-1;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) + 43;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setFinalActWithOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setFinal32((1ULL << 32)-1);
-    expander.setActual32(43);
-
-    const quint64 expectedActual = (1ULL << 32)+43;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32)-1;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActFinalActWithOverflow1()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    expander.setFinal32(43);
-    expander.setActual32(44);
-
-    const quint64 expectedActual = (1ULL << 32) + 44;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) + 43;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActFinalActWithOverflow2()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    expander.setFinal32((1ULL << 32)-1);
-    expander.setActual32(44);
-
-    const quint64 expectedActual = (1ULL << 32) + 44;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) - 1;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setFinalActFinalwithOverflow()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setFinal32((1ULL << 32)-1);
-    expander.setActual32(43);
-    expander.setFinal32(44);
-
-    const quint64 expectedActual = (1ULL << 32) + 43;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) + 44;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActualSmallerFinalOverflowActual()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    expander.setFinal32((1ULL << 32)-2);
-    expander.setActual32(2);
-
-    const quint64 expectedActual = (1ULL << 32) + 2;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) - 2;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActOnlyWithOverflowImmediateRead()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    const quint64 expectedActual1 = (1ULL << 32)-1;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual1);
-
-    expander.setActual32(42);
-    const quint64 expectedActual2 = (1ULL << 32)+42;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual2);
-
-    const quint64 expectedFinal = (1ULL << 32);
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-
-    QCOMPARE(expander.getActualExpanded64(), expectedActual2);
-}
-
-void test_uint32expander::setActFinalWithOverflowImmediateRead()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    const quint64 expectedActual = (1ULL << 32)-1;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    expander.setFinal32(43);
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    const quint64 expectedFinal = (1ULL << 32) + 43;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setFinalActWithOverflowImmediateRead()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setFinal32((1ULL << 32)-1);
-    const quint64 expectedFinal = (1ULL << 32)-1;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-
-    expander.setActual32(43);
-    const quint64 expectedActual = (1ULL << 32)+43;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual);
-
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActFinalActWithOverflow1ImmediateRead()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    const quint64 expectedActual1 = (1ULL << 32) - 1;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual1);
-
-    expander.setFinal32(43);
-    const quint64 expectedFinal = (1ULL << 32) + 43;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-
-    expander.setActual32(44);
-    const quint64 expectedActual2 = (1ULL << 32) + 44;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual2);
-
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setActFinalActWithOverflow2ImmediateRead()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setActual32((1ULL << 32)-1);
-    const quint64 expectedActual1 = (1ULL << 32) -1;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual1);
-
-    expander.setFinal32((1ULL << 32)-1);
-    const quint64 expectedFinal = (1ULL << 32) - 1;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-
-    expander.setActual32(44);
-    const quint64 expectedActual2 = (1ULL << 32) + 44;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual2);
-
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-}
-
-void test_uint32expander::setFinalActFinalwithOverflowImmediateRead()
-{
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    UInt32BitExpander expander;
-
-    expander.setFinal32((1ULL << 32)-1);
-    const quint64 expectedFinal = (1ULL << 32) - 1;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal);
-
-    expander.setActual32(43);
-    const quint64 expectedActual1 = (1ULL << 32) + 43;
-    QCOMPARE(expander.getActualExpanded64(), expectedActual1);
-
-    expander.setFinal32(44);
-    const quint64 expectedFinal2 = (1ULL << 32) + 44;
-    QCOMPARE(expander.getFinalExpanded64(), expectedFinal2);
-}
-
-void test_uint32expander::actualHighBeforeFinalLowAfterSafeDelay()
+void test_uint32expander::setHighValueBeforeSafeDelaySetLowValue()
 {
     UInt32BitExpander expander;
 
     expander.setActual32(1000);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
+    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound-1);
 
-    expander.setFinal32(42);
-    QCOMPARE(expander.getActualExpanded64(), 1000);
-    QCOMPARE(expander.getFinalExpanded64(), 42);
+    expander.setActual32(42);
+    QCOMPARE(expander.getActualExpanded64(), 42);
 }
 
-void test_uint32expander::actualHighBeforeFinalLowAfterSafeDelayTwoSequences()
+void test_uint32expander::setHighValueAfterSafeDelaySetLowValue()
+{
+    UInt32BitExpander expander;
+
+    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
+    expander.setActual32(1000);
+
+    expander.setActual32(42);
+    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + 42);
+}
+
+void test_uint32expander::safeDelaySequenceSameValue()
 {
     UInt32BitExpander expander;
 
     expander.setActual32(1000);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-
-    expander.setFinal32(42);
+    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound-1);
+    expander.setActual32(1000);
     QCOMPARE(expander.getActualExpanded64(), 1000);
-    QCOMPARE(expander.getFinalExpanded64(), 42);
 
-    expander.resetForNextPeriod();
+    TimeMachineForTest::getInstance()->processTimers(1);
+    expander.setActual32(1000);
+    QCOMPARE(expander.getActualExpanded64(), 1000);
+}
 
+void test_uint32expander::safeDelaySequenceIncreasing()
+{
+    UInt32BitExpander expander;
+
+    expander.setActual32(1000);
+    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound-1);
     expander.setActual32(1001);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-
-    expander.setFinal32(43);
     QCOMPARE(expander.getActualExpanded64(), 1001);
-    QCOMPARE(expander.getFinalExpanded64(), 43);
+
+    TimeMachineForTest::getInstance()->processTimers(1);
+    expander.setActual32(1002);
+    QCOMPARE(expander.getActualExpanded64(), 1002);
 }
 
-void test_uint32expander::actualHighLowBeforeFinalLowAfterSafeDelay()
+void test_uint32expander::safeDelaySequenceOverflow()
 {
     UInt32BitExpander expander;
 
     expander.setActual32(1000);
-    expander.setActual32(41);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-
-    expander.setFinal32(42);
-    QCOMPARE(expander.getActualExpanded64(), 41);
-    QCOMPARE(expander.getFinalExpanded64(), 42);
-}
-
-void test_uint32expander::actualHighLowBeforeFinalLowAfterSafeDelayTwoSequences()
-{
-    UInt32BitExpander expander;
-
-    expander.setActual32(1000);
-    expander.setActual32(41);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-
-    expander.setFinal32(42);
-    QCOMPARE(expander.getActualExpanded64(), 41);
-    QCOMPARE(expander.getFinalExpanded64(), 42);
-
-    expander.resetForNextPeriod();
-
+    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound-1);
     expander.setActual32(1001);
-    expander.setActual32(44);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
+    QCOMPARE(expander.getActualExpanded64(), 1001);
 
-    expander.setFinal32(43);
-    QCOMPARE(expander.getActualExpanded64(), 44);
-    QCOMPARE(expander.getFinalExpanded64(), 43);
-}
-
-void test_uint32expander::actualHighBeforeActualHighAfterActualLowAfterSafeDelay()
-{
-    UInt32BitExpander expander;
-
+    TimeMachineForTest::getInstance()->processTimers(1);
     expander.setActual32(1000);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    expander.setActual32((1ULL << 32)-1);
-
-    expander.setActual32(42);
-    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + 42);
-    QCOMPARE(expander.getFinalExpanded64(), (1ULL << 32));
+    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + 1000);
 }
-
-void test_uint32expander::actualHighBeforeActualHighAfterActualLowAfterSafeDelayTwoSequences()
-{
-    UInt32BitExpander expander;
-
-    expander.setActual32(1000);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    expander.setActual32((1ULL << 32)-1);
-
-    expander.setActual32(42);
-    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + 42);
-    QCOMPARE(expander.getFinalExpanded64(), (1ULL << 32));
-
-    expander.resetForNextPeriod();
-
-    expander.setActual32(1000);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    expander.setActual32((1ULL << 32)-1);
-
-    expander.setActual32(42);
-    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + 42);
-    QCOMPARE(expander.getFinalExpanded64(), (1ULL << 32));
-}
-
-void test_uint32expander::actualHighBeforeActualHighAfterFinalLowAfterSafeDelay()
-{
-    UInt32BitExpander expander;
-
-    expander.setActual32(1000);
-    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    expander.setActual32((1ULL << 32)-1);
-
-    expander.setFinal32(42);
-    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) -1);
-    QCOMPARE(expander.getFinalExpanded64(), (1ULL << 32) + 42);
-}
-
