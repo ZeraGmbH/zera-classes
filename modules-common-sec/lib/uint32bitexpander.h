@@ -16,7 +16,7 @@ public:
     // * Let's not call this a hack - it simply makes the code more robust and
     //   no 32 bit timer around runs with 2³² / 10s => 429 496 729.6Hz ~ 400Mhz
     //   (remember nominal frequency is 0.2MHz)
-    static constexpr quint32 SafeDelayBeforFirstWraparound = 10*1000;
+    static constexpr int SafeDelayBeforFirstWraparound = 10*1000;
 
     void resetForNextPeriod();
 
