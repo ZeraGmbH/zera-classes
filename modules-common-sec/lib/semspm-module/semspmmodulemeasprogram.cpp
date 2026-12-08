@@ -475,7 +475,6 @@ void SemSpmModuleMeasProgram::catchInterfaceAnswer(quint32 msgnr, quint8 reply, 
                 break;
             case readfinalenegrycount:
                 if (reply == ack) {
-                    // no need to use uint32BitExpander 'final' functions - here we just use actual
                     m_uint32BitExpander.setActual32(answer.toUInt());
                     emit interruptContinue();
                 }
