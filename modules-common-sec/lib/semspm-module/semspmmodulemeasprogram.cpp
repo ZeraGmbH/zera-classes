@@ -479,7 +479,11 @@ void SemSpmModuleMeasProgram::catchInterfaceAnswer(quint32 msgnr, quint8 reply, 
                 break;
             case readfinalenegrycount:
                 if (reply == ack) {
-                    m_uint32BitExpander.setActual32(answer.toUInt());
+                    bool valueOk;
+                    quint32 value = answer.toUInt(&valueOk);
+                    if (!valueOk)
+                        qWarning("Final energy value cannot be converted: %s", qPrintable(answer.toString()));
+                    m_uint32BitExpander.setActual32(value);
                     emit interruptContinue();
                 }
                 else
@@ -614,6 +618,7 @@ void SemSpmModuleMeasProgram::updateDemoMeasurementResults()
 
     quint32 randVal = rand() % 10;
     m_uint32BitExpander.setActual32(randVal); //random value between 0 and 9
+    qWarning("We should not pass here in production - and this is a long standing TODO");
     m_fTimeSecondsFinal = rand() % 10 +1; //random value between 1 and 10
     m_pRefConstantPar->setValue(3600000);
     setEMResult(); // Demo (for search)
