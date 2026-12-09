@@ -21,6 +21,8 @@ void UInt32BitExpander::setActual32(quint32 value)
 
 quint64 UInt32BitExpander::getActualExpanded64() const
 {
+    if (m_actualUpper > 0)
+        qInfo("Upper 32bit value larger than 0: Upper %u / Lower %u", m_actualUpper, m_actualLower);
     return (static_cast<quint64>(m_actualUpper) << 32) | m_actualLower;
 }
 
