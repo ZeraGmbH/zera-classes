@@ -15,6 +15,7 @@ private slots:
     void setValueTwiceWithoutOverflow();
     void setValueTwiceWithoutOverflowEqual();
     void setValueTwiceWithOverflow();
+    void setValueTwiceWithOverflowRejected();
     void setValueMultipleOverflow();
 
     void setValueTwiceWithOverflowThenReset();

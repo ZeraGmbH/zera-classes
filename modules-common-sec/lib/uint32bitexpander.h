@@ -18,6 +18,11 @@ public:
     //   (remember nominal frequency is 0.2MHz)
     static constexpr int SafeDelayBeforFirstWraparound = 10*1000;
 
+    // 64Bit overflow tests runs @20Mhz to reduce test time
+    // @2Hz actualize => 10M values / acutualize
+    static constexpr quint32 Allowed32BitOverflowWithMargin = 10.1e6;
+    static constexpr quint32 MinValFor32BitOverflow = std::numeric_limits<quint32>::max() - Allowed32BitOverflowWithMargin;
+
     void resetForNextPeriod();
 
     void setActual32(quint32 value);

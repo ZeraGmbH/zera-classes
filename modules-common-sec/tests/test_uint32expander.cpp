@@ -58,11 +58,22 @@ void test_uint32expander::setValueTwiceWithOverflow()
     TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
     UInt32BitExpander expander;
 
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 42);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 3);
+
+    const quint64 expected = (1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 3;
+    QCOMPARE(expander.getActualExpanded64(), expected);
+}
+
+void test_uint32expander::setValueTwiceWithOverflowRejected()
+{
+    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
+    UInt32BitExpander expander;
+
     expander.setActual32(42);
     expander.setActual32(3);
 
-    const quint64 expected = (1ULL << 32) + 3;
-    QCOMPARE(expander.getActualExpanded64(), expected);
+    QCOMPARE(expander.getActualExpanded64(), 3);
 }
 
 void test_uint32expander::setValueMultipleOverflow()
@@ -70,12 +81,12 @@ void test_uint32expander::setValueMultipleOverflow()
     TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
     UInt32BitExpander expander;
 
-    expander.setActual32(42);
-    expander.setActual32(41);
-    expander.setActual32(40);
-    expander.setActual32(39);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 42);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 41);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 40);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 39);
 
-    const quint64 expected = 3*(1ULL << 32) + 39;
+    const quint64 expected = 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 39;
     QCOMPARE(expander.getActualExpanded64(), expected);
 }
 
@@ -84,10 +95,10 @@ void test_uint32expander::setValueTwiceWithOverflowThenReset()
     TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
     UInt32BitExpander expander;
 
-    expander.setActual32(42);
-    expander.setActual32(3);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 42);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 3);
 
-    const quint64 expected = (1ULL << 32) + 3;
+    const quint64 expected = (1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 3;
     QCOMPARE(expander.getActualExpanded64(), expected);
 
     expander.resetForNextPeriod();
@@ -138,10 +149,10 @@ void test_uint32expander::setHighValueAfterSafeDelaySetLowValue()
     UInt32BitExpander expander;
 
     TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
-    expander.setActual32(1000);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 1000);
 
-    expander.setActual32(42);
-    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + 42);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 42);
+    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 42);
 }
 
 void test_uint32expander::safeDelaySequenceSameValue()
@@ -176,12 +187,12 @@ void test_uint32expander::safeDelaySequenceOverflow()
 {
     UInt32BitExpander expander;
 
-    expander.setActual32(1000);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 1000);
     TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound-1);
-    expander.setActual32(1001);
-    QCOMPARE(expander.getActualExpanded64(), 1001);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 1001);
+    QCOMPARE(expander.getActualExpanded64(), UInt32BitExpander::MinValFor32BitOverflow + 1001);
 
     TimeMachineForTest::getInstance()->processTimers(1);
-    expander.setActual32(1000);
-    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + 1000);
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 1000);
+    QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 1000);
 }
