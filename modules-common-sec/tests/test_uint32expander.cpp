@@ -212,8 +212,11 @@ void test_uint32expander::seqenceToCheck32BitOverflowWindow()
     QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow);
 
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-1);
-    QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-1);
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-1); // last one is tested - still ok
 
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-2);
-    QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-2);
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-2);
+
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-3);
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-3);
 }
