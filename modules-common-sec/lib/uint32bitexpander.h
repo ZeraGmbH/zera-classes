@@ -19,8 +19,8 @@ public:
     static constexpr int SafeDelayBeforFirstWraparound = 10*1000;
 
     // 64Bit overflow tests runs @20Mhz to reduce test time
-    // @2Hz actualize => 10M values / acutualize
-    static constexpr quint32 Allowed32BitOverflowWithMargin = 10.1e6;
+    // In that measurement we allow 1.5s open window
+    static constexpr quint32 Allowed32BitOverflowWithMargin = 1.5 * 20e6;
     static constexpr quint32 MinValFor32BitOverflow = std::numeric_limits<quint32>::max() - Allowed32BitOverflowWithMargin;
 
     void resetForNextPeriod();

@@ -28,6 +28,8 @@ private slots:
     void safeDelaySequenceSameValue();
     void safeDelaySequenceIncreasing();
     void safeDelaySequenceOverflow();
+
+    void seqenceToCheck32BitOverflowWindow();
 };
 
 #endif // TEST_UINT32EXPANDER_H

@@ -196,3 +196,24 @@ void test_uint32expander::safeDelaySequenceOverflow()
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 1000);
     QCOMPARE(expander.getActualExpanded64(), (1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 1000);
 }
+
+void test_uint32expander::seqenceToCheck32BitOverflowWindow()
+{
+    UInt32BitExpander expander;
+    TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
+
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 2);
+    QCOMPARE(expander.getActualExpanded64(), UInt32BitExpander::MinValFor32BitOverflow + 2);
+
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 1);
+    QCOMPARE(expander.getActualExpanded64(), 1*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 1);
+
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow);
+    QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow);
+
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-1);
+    QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-1);
+
+    expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-2);
+    QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-2);
+}
