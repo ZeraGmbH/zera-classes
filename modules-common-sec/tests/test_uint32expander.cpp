@@ -202,21 +202,35 @@ void test_uint32expander::seqenceToCheck32BitOverflowWindow()
     UInt32BitExpander expander;
     TimeMachineForTest::getInstance()->processTimers(UInt32BitExpander::SafeDelayBeforFirstWraparound);
 
+    // valid 32bit flip
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 2);
     QCOMPARE(expander.getActualExpanded64(), UInt32BitExpander::MinValFor32BitOverflow + 2);
+    expander.setActual32(0);
+    QCOMPARE(expander.getActualExpanded64(), 1*(1ULL << 32));
 
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow + 1);
     QCOMPARE(expander.getActualExpanded64(), 1*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow + 1);
+    expander.setActual32(0);
+    QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32));
 
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow);
     QCOMPARE(expander.getActualExpanded64(), 2*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow);
+    expander.setActual32(0);
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32));
 
+    // invalid 32bit flip
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-1);
-    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-1); // last one is tested - still ok
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-1);
+    expander.setActual32(0);
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32));
 
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-2);
     QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-2);
+    expander.setActual32(0);
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32));
 
     expander.setActual32(UInt32BitExpander::MinValFor32BitOverflow-3);
     QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32) + UInt32BitExpander::MinValFor32BitOverflow-3);
+    expander.setActual32(0);
+    QCOMPARE(expander.getActualExpanded64(), 3*(1ULL << 32));
 }
