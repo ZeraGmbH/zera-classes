@@ -14,10 +14,10 @@ void UInt32BitExpander::setActual32(quint32 value)
         if (value < m_actualLower) {
             if (m_actualLower >= MinValFor32BitOverflow) {
                 m_actualUpper++;
-                qInfo("Upper 32bit updated. Last %u / Next %u", m_actualLower, value);
+                qInfo("Upper 32bit updated. Last 0x%08X / Next 0x%08X", m_actualLower, value);
             }
             else
-                qCritical("Invalid upper 32bit flip detected! Last %u / Next %u", m_actualLower, value);
+                qCritical("Invalid upper 32bit flip detected! Last 0x%08X / Next 0x%08X", m_actualLower, value);
         }
     }
     m_actualLower = value;
