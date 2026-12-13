@@ -15,8 +15,8 @@ target_link_libraries(module-service-interfaces
     PUBLIC
     ${QTX}::Core
     zera-meas-mode-management
-    module-tasks
     Zera::service-interfaces
+    Zera::service-interface-tasks
     # ask linker to help us finding unresolved symbols
     "-Wl,--no-undefined"
 )

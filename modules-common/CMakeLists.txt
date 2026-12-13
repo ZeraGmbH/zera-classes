@@ -1,7 +1,6 @@
 add_subdirectory(channel-range-observer)
 add_subdirectory(dsp-support)
 add_subdirectory(module-qt-plugin-interface)
-add_subdirectory(module-tasks)
 add_subdirectory(service-common)
 add_subdirectory(service-interfaces)
 add_subdirectory(vf-cpp-module-wrappers)

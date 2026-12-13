@@ -16,10 +16,10 @@ add_library(channel-range-observer SHARED
 target_link_libraries(channel-range-observer
     PUBLIC
     ${QTX}::Core
-    module-tasks
     module-service-interfaces
     Zera::VfStorage
     Zera::service-interfaces
+    Zera::service-interface-tasks
     # ask linker to help us finding unresolved symbols
     "-Wl,--no-undefined"
 )

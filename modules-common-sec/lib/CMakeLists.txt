@@ -15,11 +15,11 @@ add_library(modules-common-sec SHARED
 
 target_link_libraries(modules-common-sec
     PUBLIC
-    module-tasks
     vf-moduleinterface
     zera-basemodule
     PRIVATE
     Zera::zera-tasks-base
+    Zera::service-interface-tasks
     Zera::service-interfaces
     # ask linker to help us finding unresolved symbols
     "-Wl,--no-undefined"

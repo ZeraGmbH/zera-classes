@@ -26,7 +26,7 @@ target_link_libraries(adjustmentmodule-lib
     zera-basemodule
     service-common
     Zera::zera-math
-    module-tasks
+    Zera::service-interface-tasks
     vf-cpp-module-wrappers
 )
 
