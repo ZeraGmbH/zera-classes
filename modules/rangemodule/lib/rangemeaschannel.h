@@ -70,7 +70,6 @@ private:
 
     RangeChannelData m_sharedChannelData;
 
-    QString m_nextRangeName;
     QString m_actRangeName;
     quint32 m_statusBitMask; // currently just COM5003 HW overload bit
     ChannelRangeObserver::ChannelCurrentRangePtr m_channelCurrentRangeObserver;

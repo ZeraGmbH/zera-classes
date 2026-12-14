@@ -64,9 +64,7 @@ enum rangemeaschannelCmds
 
 quint32 cRangeMeasChannel::setRange(const QString &rangeName)
 {
-    m_nextRangeName = rangeName;
     m_actRangeName = rangeName;
-
     if (m_bActive) {
         quint32 msgnr = m_pcbInterface->setRange(getMName(), rangeName);
         m_MsgNrCmdList[msgnr] = setmeaschannelrange;
@@ -283,13 +281,11 @@ void cRangeMeasChannel::catchInterfaceAnswer(quint32 msgnr, quint8 reply, QVaria
         switch (cmd)
         {
         case setmeaschannelrange:
-            if (reply == ack) {
-                m_actRangeName = m_nextRangeName;
-                emit sigRangeSetFinished(m_actRangeName); // TODO -> CRO
-            }
+            if (reply == ack)
+                emit sigRangeSetFinished(m_actRangeName);
             else {
                 qWarning("Set range %s on %s failed with %i!",
-                         qPrintable(m_nextRangeName),
+                         qPrintable(m_actRangeName),
                          qPrintable(getAlias()), // channel alias
                          reply);
                 notifyError(setRangeErrMsg);
