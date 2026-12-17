@@ -773,6 +773,9 @@ void cRangeObsermatic::handleRangeChanged(int channelIdx, const QString &rangeNa
     // Most likely changed by others - e.g generator - OR high frequent range set on SCPI (which can be
     // a matter of non blocking in test)
     newRangeToVeinAndConf(channelIdx, rangeName);
+    setNewRangeCoefficients(channelIdx);
+    if (!m_writeDspGainScaleStateMachine.isRunning())
+        m_writeDspGainScaleStateMachine.start();
 }
 
 void cRangeObsermatic::newRangeToVeinAndConf(int channelIdx, const QString &rangeName)

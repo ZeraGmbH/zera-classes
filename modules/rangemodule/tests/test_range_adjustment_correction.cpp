@@ -411,6 +411,7 @@ void test_range_adjustment_correction::rangeChangedByPcbServer()
     QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.3));
     correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION2", 0 /*m0*/);
     QCOMPARE(correctionsWritten.count(), 1); // just check count - we have no formula in tests yet => trust values in total dump below
+    TestSniffer::DspVarValue correctionWrittenAt8VPcb = correctionsWritten[0];
 
 
     sniffer.addComment("RangeModule UL1 -> 8V again");
@@ -457,6 +458,30 @@ void test_range_adjustment_correction::rangeChangedByPcbServer()
     QCOMPARE(correctionsWritten[0].channelvalueWritten, float(0.3));
     correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION2", 0 /*m0*/);
     QCOMPARE(correctionsWritten.count(), 1); // just check count - we have no formula in tests yet => trust values in total dump below
+
+    sniffer.addComment("RangeModule UL1 -> 8V");
+    snifferScoped.clear();
+    TimeMachineForTest::getInstance()->processTimers(501);
+    m_testRunner->setVfComponent(rangeEntityId, UL1RangeComponent, "8V");
+    fireActualValues(m_sampleDspInterfaceProg, 5, 1, 50);
+    TimeMachineObject::feedEventLoop();
+
+    // PCB range state as expected?
+    QCOMPARE(getRangeFromPcbServer(), "8V");
+    // correction values written as expected? (whatever the expectation is here..)
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.1));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("PHASECORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.2));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("OFFSETCORRECTION", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+    QCOMPARE(correctionsWritten[0].channelvalueWritten, float(1.3));
+    correctionsWritten = snifferScoped.findAllDspWriteValues("GAINCORRECTION2", 0 /*m0*/);
+    QCOMPARE(correctionsWritten.count(), 1);
+
+    QVERIFY(correctionWrittenAt8VPcb.channelvalueWritten == correctionsWritten[0].channelvalueWritten);
 
     QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("serviceDumps/rangeChangedByPcbServer.json", sniffer.dump(), TEST_SRC_DIR));
 }

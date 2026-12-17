@@ -359,9 +359,7 @@ void cRangeMeasChannel::onRangeChanged(const QString &channelMName, const QStrin
 {
     Q_UNUSED(channelMName)
     if (ok) {
-        // We must NOT keep current range: Obsermatic must detect a change by comparing internal conf against
-        // channel value
-        //m_actRangeName = rangeName;
+        m_actRangeName = rangeName;
         emit sigRangeChanged(rangeName);
     }
 
