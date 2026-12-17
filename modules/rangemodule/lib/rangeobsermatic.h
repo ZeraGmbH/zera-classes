@@ -82,6 +82,7 @@ private:
     void rangeAutomatic();
     void groupHandling();
     void setRanges(bool force = false); // here we really set ranges
+    void setNewRangeCoefficients(int channelIdx);
     void handleRangeSetFinished(int channelIdx, const QString &rangeName);
     void handleRangeChanged(int channelIdx, const QString &rangeName); // from CRO
     void newRangeToVeinAndConf(int channelIdx, const QString &rangeName); // Damn: Ther is (at least) triple housekeeping: Vein / config / channel

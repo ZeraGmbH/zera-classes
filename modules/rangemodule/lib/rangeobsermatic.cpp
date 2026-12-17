@@ -439,18 +439,7 @@ void cRangeObsermatic::setRanges(bool force)
             rangeMeasChannel->setRange(rangeName);
             m_channelMNamesWithPendingRangeChange.insert(rangeMeasChannel->getMName());
 
-            double actUrValue = RangeMeasChannelStaticHelperFunctions::getUrValueRangeAct(rangeMeasChannel);
-            double actRejection = RangeMeasChannelStaticHelperFunctions::getRejectionRangeAct(rangeMeasChannel);
-            // The scaling factor is multplied with the inverse presaling value
-            double scaleToDsp = (actUrValue / actRejection) * (1 / getPreScaling(channelIdx));
-            quint8 dspChannel = rangeMeasChannel->getDSPChannelNr();
-            m_gainScaleDspVar->setValue(dspChannel, scaleToDsp);
-
-            // we first set information of channels actual urvalue
-            m_veinRangeActRejectionComponentList.at(channelIdx)->setValue(actUrValue);
-            // we additional set information of channels actual urvalue incl. reserve
-            double maxUrValue = RangeMeasChannelStaticHelperFunctions::getUrValueMaxRangeAct(rangeMeasChannel);
-            m_veinRangeActOVLRejectionComponentList.at(channelIdx)->setValue(maxUrValue);
+            setNewRangeCoefficients(channelIdx);
 
             // reset hard overload AFTER change of range.
             if (requiresOverloadReset(channelIdx) || m_groupOvlList.at(channelIdx) || force) {
@@ -483,6 +472,22 @@ void cRangeObsermatic::setRanges(bool force)
     readStatus(); // get overload status
 }
 
+void cRangeObsermatic::setNewRangeCoefficients(int channelIdx)
+{
+    cRangeMeasChannel *rangeMeasChannel = m_RangeMeasChannelList[channelIdx];
+    double actUrValue = RangeMeasChannelStaticHelperFunctions::getUrValueRangeAct(rangeMeasChannel);
+    double actRejection = RangeMeasChannelStaticHelperFunctions::getRejectionRangeAct(rangeMeasChannel);
+    // The scaling factor is multplied with the inverse presaling value
+    double scaleToDsp = (actUrValue / actRejection) * (1 / getPreScaling(channelIdx));
+    quint8 dspChannel = rangeMeasChannel->getDSPChannelNr();
+    m_gainScaleDspVar->setValue(dspChannel, scaleToDsp);
+
+    // we first set information of channels actual urvalue
+    m_veinRangeActRejectionComponentList.at(channelIdx)->setValue(actUrValue);
+    // we additional set information of channels actual urvalue incl. reserve
+    double maxUrValue = RangeMeasChannelStaticHelperFunctions::getUrValueMaxRangeAct(rangeMeasChannel);
+    m_veinRangeActOVLRejectionComponentList.at(channelIdx)->setValue(maxUrValue);
+}
 
 QList<int> cRangeObsermatic::getChannelGroupAliasIdxListForChannel(int channelIdx)
 {
