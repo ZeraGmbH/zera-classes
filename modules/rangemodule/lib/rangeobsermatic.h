@@ -85,7 +85,8 @@ private:
     void setNewRangeCoefficients(int channelIdx);
     void handleRangeSetFinished(int channelIdx, const QString &rangeName);
     void handleRangeChanged(int channelIdx, const QString &rangeName); // from CRO
-    void newRangeToVeinAndConf(int channelIdx, const QString &rangeName); // Damn: Ther is (at least) triple housekeeping: Vein / config / channel
+    void startWriteGainScales();
+    void newRangeToVeinAndConf(int channelIdx, const QString &rangeName); // Damn: There is (at least) triple housekeeping: Vein / config / channel
 
     QList<int> getChannelGroupAliasIdxListForChannel(int channelIdx);
     double getPreScaling(int channelIdx);

@@ -455,12 +455,9 @@ void cRangeObsermatic::setRanges(bool force)
             m_veinRangeAliasParameterList.at(channelIdx)->sendDummyNotificationForRangeChange();
     }
 
-    if (change) {
-        if (m_writeDspGainScaleStateMachine.isRunning())
-            emit activationRepeat();
-        else
-            m_writeDspGainScaleStateMachine.start(); // we write all correction after each range setting
-    }
+    if (change)
+        startWriteGainScales();
+
     // setRanges (=this function :) is called
     // * periodically in ActionHandler
     // * here and there on special occasions
@@ -774,8 +771,15 @@ void cRangeObsermatic::handleRangeChanged(int channelIdx, const QString &rangeNa
     // a matter of non blocking in test)
     newRangeToVeinAndConf(channelIdx, rangeName);
     setNewRangeCoefficients(channelIdx);
+    startWriteGainScales();
+}
+
+void cRangeObsermatic::startWriteGainScales()
+{
     if (!m_writeDspGainScaleStateMachine.isRunning())
         m_writeDspGainScaleStateMachine.start();
+    else
+        emit activationRepeat();
 }
 
 void cRangeObsermatic::newRangeToVeinAndConf(int channelIdx, const QString &rangeName)
