@@ -32,7 +32,7 @@ void test_hotplug_detection::oneEmobConnected()
 {
     ModuleManagerTestRunner testRunner(":/hotpluscontrols-status-session.json");
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     testRunner.fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -46,7 +46,7 @@ void test_hotplug_detection::oneMt650eConnected()
 {
     ModuleManagerTestRunner testRunner(":/hotpluscontrols-status-session.json");
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IAUX", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IAUX", {"Mt650e", ClampTypeBasics::undefined});
     testRunner.fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -58,8 +58,8 @@ void test_hotplug_detection::twoEmobsConnected()
 {
     ModuleManagerTestRunner testRunner(":/hotpluscontrols-status-session.json");
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
-    infoMap.insert("IL2", {"EMOB", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    infoMap.insert("IL2", {"EMOB", ClampTypeBasics::undefined});
     testRunner.fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -71,8 +71,8 @@ void test_hotplug_detection::twoMt650eConnected()
 {
     ModuleManagerTestRunner testRunner(":/hotpluscontrols-status-session.json");
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"Mt650e", cClamp::undefined});
-    infoMap.insert("IL2", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IL1", {"Mt650e", ClampTypeBasics::undefined});
+    infoMap.insert("IL2", {"Mt650e", ClampTypeBasics::undefined});
     testRunner.fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -91,8 +91,8 @@ void test_hotplug_detection::oneEmobOneMt650eConnected()
     QCOMPARE(ctrlersFound , false);
 
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
-    infoMap.insert("IL2", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    infoMap.insert("IL2", {"Mt650e", ClampTypeBasics::undefined});
     testRunner.fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -110,8 +110,8 @@ void test_hotplug_detection::oneEmobOneMt650eOnStartup()
 
     ModuleManagerTestRunner testRunner("");
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
-    infoMap.insert("IL2", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    infoMap.insert("IL2", {"Mt650e", ClampTypeBasics::undefined});
     testRunner.fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
     testRunner.start(":/hotpluscontrols-status-session.json");
@@ -129,7 +129,7 @@ void test_hotplug_detection::oneEmobOnStartup()
 
     ModuleManagerTestRunner testRunner("");
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     testRunner.fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
     testRunner.start(":/hotpluscontrols-status-session.json");

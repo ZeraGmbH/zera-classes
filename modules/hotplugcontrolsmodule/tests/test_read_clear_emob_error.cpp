@@ -36,7 +36,7 @@ void test_read_clear_emob_error::readClearErrorNoHotplugScpi()
 void test_read_clear_emob_error::readClearErrorNoParamOneEmobScpi()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -50,7 +50,7 @@ void test_read_clear_emob_error::readClearErrorNoParamOneEmobScpi()
 void test_read_clear_emob_error::readClearErrorNoParamOneMt650eScpi()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL2", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IL2", {"Mt650e", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -64,8 +64,8 @@ void test_read_clear_emob_error::readClearErrorNoParamOneMt650eScpi()
 void test_read_clear_emob_error::readClearErrorInvalidParamOneEmobOneMt650eScpi()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
-    infoMap.insert("IL2", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    infoMap.insert("IL2", {"Mt650e", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -80,8 +80,8 @@ void test_read_clear_emob_error::readClearErrorInvalidParamOneEmobOneMt650eScpi(
 void test_read_clear_emob_error::readClearErrorInCorrectParamOneEmobOneMt650eScpi()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
-    infoMap.insert("IL2", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    infoMap.insert("IL2", {"Mt650e", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -95,8 +95,8 @@ void test_read_clear_emob_error::readClearErrorInCorrectParamOneEmobOneMt650eScp
 void test_read_clear_emob_error::readClearErrorValidParamOneEmobOneMt650eScpi()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
-    infoMap.insert("IL2", {"Mt650e", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
+    infoMap.insert("IL2", {"Mt650e", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 

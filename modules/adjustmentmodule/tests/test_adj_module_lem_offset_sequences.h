@@ -26,7 +26,7 @@ private slots:
 
 private:
     void setupServers();
-    void insertClamps(cClamp::ClampTypes clampPhase1To3, cClamp::ClampTypes clampPhaseAux);
+    void insertClamps(ClampTypeBasics::ClampTypes clampPhase1To3, ClampTypeBasics::ClampTypes clampPhaseAux);
     QString clearScpiStatus();
     QString setAutoRangeOff();
     QString setRangeGroupingOff();

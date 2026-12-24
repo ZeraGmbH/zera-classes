@@ -39,7 +39,7 @@ void test_adj_module_lem_offset_sequences::cleanup()
 
 void test_adj_module_lem_offset_sequences::adjOffsetActRefZero()
 {
-    insertClamps(cClamp::CL1400VDC, cClamp::CL1200ADC1400VDC);
+    insertClamps(ClampTypeBasics::CL1400VDC, ClampTypeBasics::CL1200ADC1400VDC);
     QCOMPARE(setRange("UL1", "C1400V"), "+0");
     AdjModuleTestHelper::setAllValuesSymmetricDc(*m_testRunner, 0.0, 0.0);
 
@@ -58,7 +58,7 @@ void test_adj_module_lem_offset_sequences::adjOffsetActRefZero()
 
 void test_adj_module_lem_offset_sequences::adjOffsActRefNonZeroSame()
 {
-    insertClamps(cClamp::CL1400VDC, cClamp::CL1200ADC1400VDC);
+    insertClamps(ClampTypeBasics::CL1400VDC, ClampTypeBasics::CL1200ADC1400VDC);
     QCOMPARE(setRange("UL1", "C1400V"), "+0");
     AdjModuleTestHelper::setAllValuesSymmetricDc(*m_testRunner, 1.25, 0.0);
 
@@ -76,7 +76,7 @@ void test_adj_module_lem_offset_sequences::adjOffsActRefNonZeroSame()
 
 void test_adj_module_lem_offset_sequences::adjOffsActNonZeroRefZero()
 {
-    insertClamps(cClamp::CL1400VDC, cClamp::CL1200ADC1400VDC);
+    insertClamps(ClampTypeBasics::CL1400VDC, ClampTypeBasics::CL1200ADC1400VDC);
     QCOMPARE(setRange("UL1", "C1400V"), "+0");
     AdjModuleTestHelper::setAllValuesSymmetricDc(*m_testRunner, 1.0, 0.0);
 
@@ -106,7 +106,7 @@ void test_adj_module_lem_offset_sequences::adjOffsActNonZeroRefZero()
 
 void test_adj_module_lem_offset_sequences::writeAdjValuesAfterClampInserted()
 {
-    insertClamps(cClamp::CL1400VDC, cClamp::CL1200ADC1400VDC);
+    insertClamps(ClampTypeBasics::CL1400VDC, ClampTypeBasics::CL1200ADC1400VDC);
 }
 
 void test_adj_module_lem_offset_sequences::allClampsPermissions_data()
@@ -115,11 +115,11 @@ void test_adj_module_lem_offset_sequences::allClampsPermissions_data()
     QTest::addColumn<QByteArray>("voltageRange");
     QTest::addColumn<QByteArray>("currentRange");
 
-    const QList<cClamp::ClampTypes> clampTypes =
-        QList<cClamp::ClampTypes>() << cClamp::CL1400VDC << cClamp::CL8ADC1400VDC << cClamp::CL1200ADC1400VDC << // new
-                                                 cClamp::CL200ADC1000VDC << cClamp::CL1000VDC; // old
+    const QList<ClampTypeBasics::ClampTypes> clampTypes =
+        QList<ClampTypeBasics::ClampTypes>() << ClampTypeBasics::CL1400VDC << ClampTypeBasics::CL8ADC1400VDC << ClampTypeBasics::CL1200ADC1400VDC << // new
+                                                 ClampTypeBasics::CL200ADC1000VDC << ClampTypeBasics::CL1000VDC; // old
 
-    for (const cClamp::ClampTypes &clampType : clampTypes) {
+    for (const ClampTypeBasics::ClampTypes &clampType : clampTypes) {
         QList<AbstractMockAllServices::clampParam> clampParams;
         clampParams.append({"IAUX", clampType});
         m_testRunner->addClamps(clampParams);
@@ -138,10 +138,10 @@ void test_adj_module_lem_offset_sequences::allClampsPermissions_data()
         }
 
         for(const QByteArray &voltageRange : clampVoltageRanges)
-            QTest::newRow(qPrintable(cClamp::getClampTypeName(clampType) + "_" + voltageRange)) <<
+            QTest::newRow(qPrintable(ClampTypeBasics::getClampTypeName(clampType) + "_" + voltageRange)) <<
                 int(clampType) << voltageRange << QByteArray();
         for(const QByteArray &currentRange : clampCurrentRanges)
-            QTest::newRow(qPrintable(cClamp::getClampTypeName(clampType) + "_"  + currentRange)) <<
+            QTest::newRow(qPrintable(ClampTypeBasics::getClampTypeName(clampType) + "_"  + currentRange)) <<
                 int(clampType) << QByteArray() << currentRange;
         m_testRunner->removeAllHotplugDevices();
     }
@@ -160,7 +160,7 @@ void test_adj_module_lem_offset_sequences::allClampsPermissions()
     }
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IAUX", cClamp::ClampTypes(clampType)});
+    clampParams.append({"IAUX", ClampTypeBasics::ClampTypes(clampType)});
     m_testRunner->addClamps(clampParams);
 
     setRange(channel, range);
@@ -191,8 +191,8 @@ void test_adj_module_lem_offset_sequences::setupServers()
     m_scpiClient = std::make_unique<ScpiModuleNetClientBlocked>();
 }
 
-void test_adj_module_lem_offset_sequences::insertClamps(cClamp::ClampTypes clampPhase1To3,
-                                                        cClamp::ClampTypes clampPhaseAux)
+void test_adj_module_lem_offset_sequences::insertClamps(ClampTypeBasics::ClampTypes clampPhase1To3,
+                                                        ClampTypeBasics::ClampTypes clampPhaseAux)
 {
     QList<AbstractMockAllServices::clampParam> clampParams;
     clampParams.append({"IL1", clampPhase1To3});

@@ -185,7 +185,7 @@ void test_range_scpi::catalogChangeOnScpiByClamp()
     QCOMPARE(client.sendReceive("SENSE:RNG1:IAUX:RANGE:CATALOG?"), "--");
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IAUX", cClamp::CL120A});
+    clampParams.append({"IAUX", ClampTypeBasics::CL120A});
     testRunner.addClamps(clampParams);
     QCOMPARE(client.sendReceive("SENSE:RNG1:IAUX:RANGE:CATALOG?"), "C100A;C50A;C10A;C5A;C1A;C500mA;C100mA;C50mA;C10mA;--");
     testRunner.removeAllHotplugDevices();
@@ -206,7 +206,7 @@ void test_range_scpi::catalogChangeOnScpiByAdjMode()
     QCOMPARE(client.sendReceive("SENSE:RNG1:IL3:RANGE:CATALOG?"), "10A;5A;2.5A;1.0A;500mA;250mA;100mA;50mA;25mA;8V;5V;2V;1V;500mV;200mV;100mV;50mV;20mV;10mV;5mV;2mV");
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IL3", cClamp::CL120A});
+    clampParams.append({"IL3", ClampTypeBasics::CL120A});
     testRunner.addClamps(clampParams);
     QCOMPARE(client.sendReceive("SENSE:RNG1:IL3:RANGE:CATALOG?"), "C100A;C50A;C10A;C5A;C1A;C500mA;C100mA;C50mA;C10mA;10A;5A;2.5A;1.0A;500mA;250mA;100mA;50mA;25mA;8V;5V;2V;1V;500mV;200mV;100mV;50mV;20mV;10mV;5mV;2mV");
 
@@ -228,7 +228,7 @@ void test_range_scpi::catalogChangeOnScpiByClampMultipleClients()
     QCOMPARE(sendReceive(client2, "SENSE:RNG1:IAUX:RANGE:CATALOG?"), "--");
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IAUX", cClamp::CL120A});
+    clampParams.append({"IAUX", ClampTypeBasics::CL120A});
     testRunner.addClamps(clampParams);
     QCOMPARE(sendReceive(client1, "SENSE:RNG1:IAUX:RANGE:CATALOG?"), "C100A;C50A;C10A;C5A;C1A;C500mA;C100mA;C50mA;C10mA;--");
     QCOMPARE(sendReceive(client2, "SENSE:RNG1:UAUX:RANGE:CATALOG?"), "250V;8V;100mV");

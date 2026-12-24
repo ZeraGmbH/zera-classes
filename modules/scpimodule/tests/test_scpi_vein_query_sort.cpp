@@ -17,7 +17,7 @@ void test_scpi_vein_query_sort::initTestCase()
 
     // avoid overload on IAUX hand have clamps
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IAUX", cClamp::CL120A});
+    clampParams.append({"IAUX", ClampTypeBasics::CL120A});
     m_testRunner->addClamps(clampParams);
 
     SCPIMODULE::cSCPIModule *scpiModule = qobject_cast<SCPIMODULE::cSCPIModule*>(m_testRunner->getModule(9999));

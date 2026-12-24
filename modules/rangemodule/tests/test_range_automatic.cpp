@@ -61,7 +61,7 @@ void test_range_automatic::defaultRangesAndSetting()
 void test_range_automatic::activeGroupingChangeSingleRange()
 {
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IAUX", cClamp::CL120A});
+    clampParams.append({"IAUX", ClampTypeBasics::CL120A});
     m_testRunner->addClamps(clampParams);
 
     // Initial state with grouping
@@ -365,7 +365,7 @@ void test_range_automatic::addAndSelectClamp()
     m_testRunner->setVfComponent(rangeEntityId, RangeGroupingComponent, 0);
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IL1", cClamp::CL120A});
+    clampParams.append({"IL1", ClampTypeBasics::CL120A});
     m_testRunner->addClamps(clampParams);
 
     m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "100mA");
@@ -382,7 +382,7 @@ void test_range_automatic::selectClampThenRangeAutomatic()
     m_testRunner->setVfComponent(rangeEntityId, RangeGroupingComponent, 0);
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IL1", cClamp::CL120A});
+    clampParams.append({"IL1", ClampTypeBasics::CL120A});
     m_testRunner->addClamps(clampParams);
 
     m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "C10A");
@@ -416,7 +416,7 @@ void test_range_automatic::addRemoveClamp()
 
     // range automatic OFF
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IL1", cClamp::CL120A});
+    clampParams.append({"IL1", ClampTypeBasics::CL120A});
     m_testRunner->addClamps(clampParams);
 
     m_testRunner->setVfComponent(rangeEntityId, IL1RangeComponent, "C50mA");
@@ -474,7 +474,7 @@ void test_range_automatic::checkPersitency()
     QCOMPARE(getCurrentRanges(), QStringList() << "8V" << "8V" << "8V" << "5A" << "5A" << "5A" << "8V" << "--");
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IAUX", cClamp::CL120A});
+    clampParams.append({"IAUX", ClampTypeBasics::CL120A});
     m_testRunner->addClamps(clampParams);
 
     // We are interested in vein valid ranges PAR_Channel8Range -> "--"
@@ -666,7 +666,7 @@ void test_range_automatic::canChangeRangeAfterAddingClampIAUX()
     QCOMPARE(m_testRunner->getVfComponent(rangeEntityId, "INF_Channel8UserCanChange"), false);
 
     QList<AbstractMockAllServices::clampParam> clampParams;
-    clampParams.append({"IAUX", cClamp::CL120A});
+    clampParams.append({"IAUX", ClampTypeBasics::CL120A});
     m_testRunner->addClamps(clampParams);
 
     QCOMPARE(m_testRunner->getVfComponent(rangeEntityId, "INF_Channel8UserCanChange"), true);

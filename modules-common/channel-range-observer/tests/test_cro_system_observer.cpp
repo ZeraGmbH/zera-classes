@@ -202,7 +202,7 @@ void test_cro_system_observer::changeRangesByClamp()
     QStringList ranges = observer.getChannel("m3")->getAvailRangeNames();
     QCOMPARE(ranges.size(), 9);
 
-    m_testServer->addClamp(cClamp::CL120A, "IL1");
+    m_testServer->addClamp(ClampTypeBasics::CL120A, "IL1");
     TimeMachineObject::feedEventLoop();
 
     ranges = observer.getChannel("m3")->getAvailRangeNames();
@@ -220,14 +220,14 @@ void test_cro_system_observer::notifyRangeChangeByClamp()
     QCOMPARE(spy.size(), 8);
 
     spy.clear();
-    m_testServer->addClamp(cClamp::CL120A, "IL1");
+    m_testServer->addClamp(ClampTypeBasics::CL120A, "IL1");
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.size(), 1);
     QCOMPARE(spy[0][0], "m3");
     QCOMPARE(spy[0][1], true);
 
     spy.clear();
-    m_testServer->addClamp(cClamp::CL120A, "IL2");
+    m_testServer->addClamp(ClampTypeBasics::CL120A, "IL2");
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.size(), 1);
     QCOMPARE(spy[0][0], "m4");

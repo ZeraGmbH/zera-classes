@@ -56,7 +56,7 @@ void test_readInstrumentType::noControllerReadInstrumentType()
 void test_readInstrumentType::oneEmobReadInstrumentType()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"EMOB", cClamp::undefined});
+    infoMap.insert("IL1", {"EMOB", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -77,7 +77,7 @@ void test_readInstrumentType::oneEmobReadInstrumentType()
 void test_readInstrumentType::oneMt650ReadInstrumentType()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"Mt", cClamp::undefined});
+    infoMap.insert("IL1", {"Mt", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -95,8 +95,8 @@ void test_readInstrumentType::oneMt650ReadInstrumentType()
 void test_readInstrumentType::oneEmobOneMt650ReadInstrumentType()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"Mt", cClamp::undefined});
-    infoMap.insert("IAUX", {"Emob", cClamp::undefined});
+    infoMap.insert("IL1", {"Mt", ClampTypeBasics::undefined});
+    infoMap.insert("IAUX", {"Emob", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -117,8 +117,8 @@ void test_readInstrumentType::oneEmobOneMt650ReadInstrumentType()
 void test_readInstrumentType::TwoEmobsReadInstrumentType()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"Emob1", cClamp::undefined});
-    infoMap.insert("IAUX", {"Emob2", cClamp::undefined});
+    infoMap.insert("IL1", {"Emob1", ClampTypeBasics::undefined});
+    infoMap.insert("IAUX", {"Emob2", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 
@@ -138,8 +138,8 @@ void test_readInstrumentType::TwoEmobsReadInstrumentType()
 void test_readInstrumentType::TwoMt650ReadInstrumentType()
 {
     AbstractMockAllServices::ChannelAliasHotplugDeviceNameMap infoMap;
-    infoMap.insert("IL1", {"Mt650e1", cClamp::undefined});
-    infoMap.insert("IAUX", {"Mt650e2", cClamp::undefined});
+    infoMap.insert("IL1", {"Mt650e1", ClampTypeBasics::undefined});
+    infoMap.insert("IAUX", {"Mt650e2", ClampTypeBasics::undefined});
     m_testRunner->fireHotplugInterrupt(infoMap);
     TimeMachineObject::feedEventLoop();
 

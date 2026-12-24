@@ -319,7 +319,7 @@ void test_cro_channel::notifyFetchDoneByClampComeAndGo()
     QSignalSpy spy(&channel, &Channel::sigNewRanges);
 
     spy.clear();
-    m_testServer->addClamp(cClamp::CL120A, "IL1");
+    m_testServer->addClamp(ClampTypeBasics::CL120A, "IL1");
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.size(), 1);
     QCOMPARE(spy[0][0], "m3");
@@ -333,7 +333,7 @@ void test_cro_channel::notifyFetchDoneByClampComeAndGo()
     QCOMPARE(spy[0][1], true);
 
     spy.clear();
-    m_testServer->addClamp(cClamp::CL120A, "IL1");
+    m_testServer->addClamp(ClampTypeBasics::CL120A, "IL1");
     TimeMachineObject::feedEventLoop();
     QCOMPARE(spy.size(), 1);
     QCOMPARE(spy[0][0], "m3");
@@ -352,7 +352,7 @@ void test_cro_channel::checkAvailableRangesMtClampComeAndGo()
                                      << "500mA" << "250mA" << "100mA" << "50mA" << "25mA";
     QCOMPARE(rangeNamesReceived, rangeNamesExpected);
 
-    m_testServer->addClamp(cClamp::CL120A, "IL1");
+    m_testServer->addClamp(ClampTypeBasics::CL120A, "IL1");
     TimeMachineObject::feedEventLoop();
 
     QStringList rangeNamesReceivedClamp = channel.getAvailRangeNames();
