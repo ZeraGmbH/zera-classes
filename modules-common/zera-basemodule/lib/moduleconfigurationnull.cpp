@@ -2,7 +2,6 @@
 
 ModuleConfigurationNull::ModuleConfigurationNull()
 {
-    m_bConfigured = true;
 }
 
 QByteArray ModuleConfigurationNull::exportConfiguration() const

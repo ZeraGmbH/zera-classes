@@ -17,8 +17,7 @@ public:
     cDftModuleConfigData* getConfigData();
 
 private slots:
-    virtual void configXMLInfo(const QString &key) override;
-    void completeConfiguration(bool ok);
+    void configXMLInfo(const QString &key) override;
 
 private:
     void setConfiguration(const QByteArray& xmlString);

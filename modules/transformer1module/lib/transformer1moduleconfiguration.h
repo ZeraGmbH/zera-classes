@@ -16,8 +16,7 @@ public:
     cTransformer1ModuleConfigData* getConfigData();
 
 private slots:
-    virtual void configXMLInfo(const QString &key) override;
-    virtual void completeConfiguration(bool ok);
+    void configXMLInfo(const QString &key) override;
 private:
     void setConfiguration(const QByteArray& xmlString);
     cTransformer1ModuleConfigData m_configData;

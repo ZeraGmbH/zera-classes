@@ -29,7 +29,6 @@ void cSampleModuleConfiguration::setConfiguration(const QByteArray& xmlString)
     m_ConfigXMLMap["samplemodconfpar:parameter:sample:pllchannel"] = setPllChannel;
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cSampleModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cSampleModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -93,10 +92,4 @@ void cSampleModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-void cSampleModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

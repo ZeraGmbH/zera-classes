@@ -24,7 +24,6 @@ cDosageModuleConfiguration::cDosageModuleConfiguration(const QByteArray &xmlStri
 void cDosageModuleConfiguration::setConfiguration(const QByteArray& xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cDosageModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cDosageModuleConfiguration::completeConfiguration);
 
     m_ConfigXMLMap["dosagemodconfpar:configuration:measure:system:n"] = setSystemCount;
 
@@ -88,11 +87,6 @@ void cDosageModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
         qWarning("cmd: %s has no case", qPrintable(key));
     }
-}
-
-void cDosageModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
 
 }

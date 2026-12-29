@@ -38,7 +38,6 @@ void cBurden1ModuleConfiguration::setConfiguration(const QByteArray& xmlString)
     m_ConfigXMLMap["brd1modconfpar:parameter:wirecrosssection"] = setWireCrosssection;
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cBurden1ModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cBurden1ModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -138,11 +137,6 @@ void cBurden1ModuleConfiguration::configXMLInfo(const QString &key)
 
     else
         m_bConfigError = true;
-}
-
-void cBurden1ModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
 
 }

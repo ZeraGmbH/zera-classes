@@ -16,10 +16,8 @@ public:
     QByteArray exportConfiguration() const override;
     cFftModuleConfigData* getConfigData();
 
-protected slots:
-    virtual void configXMLInfo(const QString &key) override;
-    void completeConfiguration(bool ok);
-
+private slots:
+    void configXMLInfo(const QString &key) override;
 private:
     void setConfiguration(const QByteArray& xmlString);
     cFftModuleConfigData m_configData;

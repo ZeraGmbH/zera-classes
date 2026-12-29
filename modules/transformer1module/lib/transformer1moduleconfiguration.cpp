@@ -40,7 +40,6 @@ void cTransformer1ModuleConfiguration::setConfiguration(const QByteArray& xmlStr
     m_ConfigXMLMap["trf1modconfpar:parameter:secdut"] = setSecDut;
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cTransformer1ModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cTransformer1ModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -150,11 +149,4 @@ void cTransformer1ModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-
-void cTransformer1ModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

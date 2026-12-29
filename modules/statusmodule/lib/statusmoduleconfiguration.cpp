@@ -21,7 +21,6 @@ void cStatusModuleConfiguration::setConfiguration(const QByteArray& xmlString)
     m_ConfigXMLMap["statusmodconfpar:configuration:veinupdatems"] = setVeinUpdateMs;
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cStatusModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cStatusModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -56,12 +55,6 @@ void cStatusModuleConfiguration::configXMLInfo(const QString &key)
 
     else
         m_bConfigError = true;
-}
-
-
-void cStatusModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
 
 }

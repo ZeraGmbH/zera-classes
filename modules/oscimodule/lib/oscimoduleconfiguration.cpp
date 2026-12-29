@@ -21,7 +21,6 @@ enum moduleconfigstate
 void cOsciModuleConfiguration::setConfiguration(const QByteArray& xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cOsciModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cOsciModuleConfiguration::completeConfiguration);
 
     m_ConfigXMLMap["oscimodconfpar:configuration:measure:interpolation"] = setInterpolation;
     m_ConfigXMLMap["oscimodconfpar:configuration:measure:gap"] = setGap;
@@ -83,10 +82,4 @@ void cOsciModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-void cOsciModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

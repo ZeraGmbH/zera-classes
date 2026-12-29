@@ -11,7 +11,6 @@ cHotplugControlsModuleConfiguration::cHotplugControlsModuleConfiguration(const Q
 void cHotplugControlsModuleConfiguration::setConfiguration(const QByteArray& xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cHotplugControlsModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cHotplugControlsModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -39,11 +38,4 @@ void cHotplugControlsModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-
-void cHotplugControlsModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

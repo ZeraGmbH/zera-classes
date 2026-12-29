@@ -25,7 +25,6 @@ void cPower3ModuleConfiguration::setConfiguration(const QByteArray& xmlString)
     m_ConfigXMLMap["pow3modconfpar:configuration:measure:system:n"] = setSystemCount;
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cPower3ModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cPower3ModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -92,11 +91,4 @@ void cPower3ModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-
-void cPower3ModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

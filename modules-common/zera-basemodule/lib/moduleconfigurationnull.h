@@ -9,6 +9,8 @@ class ModuleConfigurationNull : public BaseModuleConfiguration
 public:
     ModuleConfigurationNull();
     QByteArray exportConfiguration() const override;
+
+private slots:
     void configXMLInfo(const QString &key) override;
 };
 

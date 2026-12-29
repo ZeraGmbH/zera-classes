@@ -19,7 +19,6 @@ enum moduleconfigstate
 void DspSuperModuleConfiguration::setConfiguration(const QByteArray &xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &DspSuperModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &DspSuperModuleConfiguration::completeConfiguration);
 
     m_ConfigXMLMap["dspsupermodconfpar:configuration:dspperiodarraysize"] = setDspPeriodsArraySize;
     m_ConfigXMLMap["dspsupermodconfpar:configuration:periodstotal"] = setPeriodsTotal;
@@ -58,10 +57,4 @@ void DspSuperModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-void DspSuperModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

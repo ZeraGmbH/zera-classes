@@ -17,7 +17,6 @@ public:
 
 private slots:
     void configXMLInfo(const QString &key) override;
-    void completeConfiguration(bool ok);
 private:
     void setConfiguration(const QByteArray& xmlString);
     void addMeasSys(const QString &val);

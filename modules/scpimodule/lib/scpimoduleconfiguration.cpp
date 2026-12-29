@@ -56,9 +56,7 @@ void cSCPIModuleConfiguration::setConfiguration(const QByteArray& xmlString)
     m_ConfigXMLMap["scpimodconfpar:configuration:connectivity:status:operation:n"] = setOperationStatusBitCount;
     m_ConfigXMLMap["scpimodconfpar:configuration:connectivity:status:operationmeasure:n"] = setOperationMeasureStatusBitCount;
 
-
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cSCPIModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cSCPIModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -234,11 +232,4 @@ void cSCPIModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-
-void cSCPIModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

@@ -15,7 +15,6 @@ public:
 
 private slots:
     void configXMLInfo(const QString &key) override;
-    virtual void completeConfiguration(bool ok);
 private:
     void setConfiguration(const QByteArray& xmlString);
     RecorderModuleConfigData m_configData;

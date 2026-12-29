@@ -49,7 +49,6 @@ void cSec1ModuleConfiguration::setConfiguration(const QByteArray& xmlString)
     m_ConfigXMLMap["sec1modconfpar:parameter:measure:resultunit"] = setResultUnit;
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cSec1ModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cSec1ModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -209,11 +208,4 @@ void cSec1ModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-
-void cSec1ModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

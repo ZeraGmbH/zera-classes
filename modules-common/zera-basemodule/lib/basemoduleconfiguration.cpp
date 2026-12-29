@@ -10,9 +10,3 @@ BaseModuleConfiguration::~BaseModuleConfiguration()
 {
     delete m_pXMLReader;
 }
-
-bool BaseModuleConfiguration::isConfigured()
-{
-    return m_bConfigured;
-}
-

@@ -79,7 +79,6 @@ enum moduleconfigstate
 void cPower1ModuleConfiguration::setConfiguration(const QByteArray& xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cPower1ModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cPower1ModuleConfiguration::completeConfiguration);
 
     m_ConfigXMLMap["pow1modconfpar:configuration:measure:modes:n"] = setMeasModeCount;
 
@@ -314,12 +313,6 @@ void cPower1ModuleConfiguration::configXMLInfo(const QString &key)
     }
     else
         m_bConfigError = true;
-}
-
-
-void cPower1ModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
 
 }

@@ -11,7 +11,6 @@ cApiModuleConfiguration::cApiModuleConfiguration(const QByteArray &xmlString)
 void cApiModuleConfiguration::setConfiguration(const QByteArray& xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cApiModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cApiModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -37,11 +36,6 @@ void cApiModuleConfiguration::configXMLInfo(const QString &key)
     }
     else
         m_bConfigError = true;
-}
-
-void cApiModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
 
 }

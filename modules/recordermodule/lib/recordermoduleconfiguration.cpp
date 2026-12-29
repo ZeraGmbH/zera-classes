@@ -27,7 +27,6 @@ void RecorderModuleConfiguration::setConfiguration(const QByteArray& xmlString)
     m_ConfigXMLMap["recordermoduleconfpar:configuration:interpolation-stack:n"] = setInterpolationStack;
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &RecorderModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &RecorderModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -98,9 +97,4 @@ void RecorderModuleConfiguration::configXMLInfo(const QString &key)
     }
     else
         m_bConfigError = true;
-}
-
-void RecorderModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }

@@ -18,10 +18,8 @@ public:
     QByteArray exportConfiguration() const override;
     cThdnModuleConfigData* getConfigData();
 
-protected slots:
-    virtual void configXMLInfo(const QString &key) override;
-    virtual void completeConfiguration(bool ok);
-
+private slots:
+    void configXMLInfo(const QString &key) override;
 private:
     void setConfiguration(const QByteArray& xmlString);
     cThdnModuleConfigData m_configData;

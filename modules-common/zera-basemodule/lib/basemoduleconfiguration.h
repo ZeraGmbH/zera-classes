@@ -13,10 +13,8 @@ public:
     virtual ~BaseModuleConfiguration();
 
     virtual QByteArray exportConfiguration() const = 0;
-    bool isConfigured();
 
 protected:
-    bool m_bConfigured = false;
     bool m_bConfigError = false;
 };
 

@@ -20,7 +20,6 @@ enum moduleconfigstate
 void PeriodAverageModuleConfiguration::setConfiguration(const QByteArray &xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &PeriodAverageModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &PeriodAverageModuleConfiguration::completeConfiguration);
 
     m_ConfigXMLMap["periodicaveragemodconfpar:configuration:maxperiods"] = setMaxPeriods;
     m_ConfigXMLMap["periodicaveragemodconfpar:configuration:measure:channels:n"] = setChannelCount;
@@ -81,10 +80,4 @@ void PeriodAverageModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-void PeriodAverageModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

@@ -22,7 +22,6 @@ cFftModuleConfiguration::cFftModuleConfiguration(const QByteArray &xmlString)
 void cFftModuleConfiguration::setConfiguration(const QByteArray& xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cFftModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cFftModuleConfiguration::completeConfiguration);
 
     m_ConfigXMLMap["fftmodconfpar:configuration:measure:values:nr"] = setFftorder;
     m_ConfigXMLMap["fftmodconfpar:configuration:measure:values:n"] = setValueCount;
@@ -96,11 +95,4 @@ void cFftModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-
-void cFftModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

@@ -44,7 +44,6 @@ void cAdjustmentModuleConfiguration::setConfiguration(const QByteArray& xmlStrin
     // rest of hash table is initialized dynamically depending on channel count
 
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cAdjustmentModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cAdjustmentModuleConfiguration::completeConfiguration);
     m_pXMLReader->loadXMLFromString(QString::fromUtf8(xmlString.data(), xmlString.size()));
 }
 
@@ -203,10 +202,3 @@ void cAdjustmentModuleConfiguration::configXMLInfo(const QString &key)
     else
         m_bConfigError = true;
 }
-
-
-void cAdjustmentModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
-}
-

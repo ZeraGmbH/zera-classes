@@ -35,7 +35,6 @@ enum moduleconfigstate
 void cRangeModuleConfiguration::setConfiguration(const QByteArray& xmlString)
 {
     connect(m_pXMLReader, &Zera::XMLConfig::cReader::valueChanged, this, &cRangeModuleConfiguration::configXMLInfo);
-    connect(m_pXMLReader, &Zera::XMLConfig::cReader::finishedParsingXML, this, &cRangeModuleConfiguration::completeConfiguration);
 
     m_ConfigXMLMap["rangemodconfpar:configuration:connectivity:session"] = setSession;
 
@@ -217,11 +216,4 @@ void cRangeModuleConfiguration::configXMLInfo(const QString &key)
         m_bConfigError = true;
 }
 
-
-void cRangeModuleConfiguration::completeConfiguration(bool ok)
-{
-    m_bConfigured = (ok && !m_bConfigError);
 }
-
-}
-

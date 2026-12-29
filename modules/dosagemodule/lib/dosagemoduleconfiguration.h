@@ -16,10 +16,8 @@ public:
     QByteArray exportConfiguration() const override;
     cDosageModuleConfigData *getConfigData();
 
-protected slots:
+private slots:
     void configXMLInfo(const QString &key) override;
-    void completeConfiguration(bool ok);
-
 private:
     void setConfiguration(const QByteArray& xmlString);
 
