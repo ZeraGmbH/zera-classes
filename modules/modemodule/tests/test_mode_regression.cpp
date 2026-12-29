@@ -10,9 +10,8 @@ static int constexpr modeEntityId = 1000;
 void test_mode_regression::dumpDspSetup()
 {
     ModuleManagerTestRunner testRunner(":/sessions/minimal.json");
-    TestDspInterfacePtr modeDspInterface = testRunner.getDspInterface(modeEntityId);
+    TestDspInterfacePtr modeDspInterface = testRunner.findDspInterfaceByEntityId(modeEntityId);
 
     QString measProgramDumped = TestLogHelpers::dump(modeDspInterface->dumpAll(true));
-    QString measProgramExpected = TestLogHelpers::loadFile(":/dspDumps/dumpMeasProgram.json");
-    QVERIFY(TestLogHelpers::compareAndLogOnDiffJson(measProgramExpected, measProgramDumped));
+    QVERIFY(TestLogHelpers::compareAndLogOnDiffJsonSrc("dspSourceDumps/dumpMeasProgram.json", measProgramDumped, TEST_SRC_DIR));
 }
