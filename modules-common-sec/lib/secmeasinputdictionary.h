@@ -10,7 +10,6 @@ class SecMeasInputDictionary
 public:
     void fillFromConfig(const TSecCommonInputConfigs &config);
 
-    const QStringList &getInputNameList() const;
     QStringList getInputAliasList() const;
 
     void setAlias(const QString &inputName, const QString &alias);

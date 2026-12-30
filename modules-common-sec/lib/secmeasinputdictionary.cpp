@@ -31,11 +31,6 @@ QString SecMeasInputDictionary::getInputFNameFromAlias(const QString &alias) con
     return m_reverseAliasHash[alias];
 }
 
-const QStringList &SecMeasInputDictionary::getInputNameList() const
-{
-    return m_inputsOrderedByConfig;
-}
-
 QStringList SecMeasInputDictionary::getInputAliasList() const
 {
     QStringList orderedAliases;
