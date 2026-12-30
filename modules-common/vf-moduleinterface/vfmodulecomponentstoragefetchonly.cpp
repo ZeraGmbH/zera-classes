@@ -25,11 +25,6 @@ void VfModuleComponentStorageFetchOnly::setStorageGetCustomizer(AbstractComponen
     m_storageComponent->setGetValueCustomizer(getCustomizer);
 }
 
-const VeinStorage::AbstractComponentPtr VfModuleComponentStorageFetchOnly::getStorageComponent()
-{
-    return m_storageComponent;
-}
-
 void VfModuleComponentStorageFetchOnly::exportMetaData(QJsonObject &jsObj)
 {
     QJsonObject jsonObj;

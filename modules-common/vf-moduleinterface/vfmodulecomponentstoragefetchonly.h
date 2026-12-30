@@ -17,7 +17,6 @@ public:
                                       VeinStorage::AbstractDatabase* storageDb);
     void setScpiInfo(const QString &model, const QString &cmd);
     void setStorageGetCustomizer(AbstractComponentGetCustomizerPtr getCustomizer);
-    const VeinStorage::AbstractComponentPtr getStorageComponent();
 
     void exportMetaData(QJsonObject &jsObj) override;
     void exportSCPIInfo(QJsonArray &jsArr) override;
