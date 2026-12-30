@@ -17,12 +17,8 @@ public:
     double getDspPeakAmplitude(phaseType type, int phaseIdxBase0) const;
     double getDspAngle(phaseType type, int phaseIdxBase0) const;
     double getDspFreqVal(phaseType type, int phaseIdxBase0) const;
-    //bool getFreqVarOn(phaseType type, int phaseIdxBase0) const;
 
 private:
-    TaskContainerInterfacePtr createFetchLoadTasks(const JsonParamApi &paramState);
-
-
     AbstractServerInterfacePtr m_serverInterface;
     TaskContainerInterfacePtr m_currentTasks;
 };
