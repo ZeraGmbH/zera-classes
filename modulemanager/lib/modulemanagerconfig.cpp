@@ -115,11 +115,6 @@ NetworkConnectionInfo ModulemanagerConfig::getResmanConnectionInfo()
         serviceObj["port"].toInt());
 }
 
-bool ModulemanagerConfig::isDevMode()
-{
-    return m_jsonConfig["devMode"].toBool();
-}
-
 QJsonObject ModulemanagerConfig::getDeviceJson() const
 {
     return isValid() ? m_jsonConfig[m_deviceName].toObject() : QJsonObject();

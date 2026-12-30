@@ -22,7 +22,6 @@ public:
     NetworkConnectionInfo getDspConnectionInfo();
     NetworkConnectionInfo getSecConnectionInfo();
     NetworkConnectionInfo getResmanConnectionInfo();
-    bool isDevMode();
 protected:
     static QString m_configFileDir;
     static QString m_configFileName;
