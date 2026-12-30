@@ -226,15 +226,6 @@ QString test_adj_module_lem_offset_sequences::setRange(const QString &channelAli
     return m_scpiClient->sendReceive(send);
 }
 
-bool test_adj_module_lem_offset_sequences::setAllRanges(const QString &voltageRangeName, const QString &currrentRangeName)
-{
-    return setRange("UL1", voltageRangeName) == "+0" &&
-           setRange("UL2", voltageRangeName) == "+0" &&
-           setRange("UL3", voltageRangeName) == "+0" &&
-           setRange("UAUX", voltageRangeName) == "+0" &&
-           setRange("IAUX", currrentRangeName) == "+0";
-}
-
 QString test_adj_module_lem_offset_sequences::adjInit(const QString &channelAlias, const QString &rangeName)
 {
     const QByteArray send = QString("CALC:ADJ1:INIT %1,%2;|*stb?").arg(channelAlias, rangeName).toLocal8Bit();

@@ -31,8 +31,6 @@ private:
     QString setAutoRangeOff();
     QString setRangeGroupingOff();
     QString setRange(const QString &channelAlias, const QString &rangeName);
-    bool setAllRanges(const QString &voltageRangeName, const QString &currrentRangeName);
-
     QString adjInit(const QString &channelAlias, const QString &rangeName);
     QString adjSendOffset(const QString &channelAlias, const QString &rangeName, const QString& offset);
     QString adjCompute();
