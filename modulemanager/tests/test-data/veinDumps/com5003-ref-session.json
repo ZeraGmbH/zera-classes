@@ -1376,17 +1376,6 @@
                 "INF_ModuleInterface": {
                     "Description": "<skipped>"
                 },
-                "PAR_ClientActiveNotify": {
-                    "Description": "<skipped>",
-                    "Validation": {
-                        "Data": [
-                            0,
-                            2147483647,
-                            1
-                        ],
-                        "Type": "INTEGER"
-                    }
-                },
                 "PAR_Continuous": {
                     "Description": "<skipped>",
                     "Validation": {
@@ -1843,7 +1832,6 @@
                 "Name": "EC01"
             }
         },
-        "PAR_ClientActiveNotify": 0,
         "PAR_Continuous": 0,
         "PAR_DUTConstUnit": "",
         "PAR_DutConstant": 930000000,

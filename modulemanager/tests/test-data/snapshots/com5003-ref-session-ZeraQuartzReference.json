@@ -24,7 +24,6 @@
         "ACT_Result": 0,
         "ACT_StartTime": "",
         "ACT_Status": 0,
-        "PAR_ClientActiveNotify": 0,
         "PAR_Continuous": 0,
         "PAR_DUTConstUnit": "",
         "PAR_DutConstant": 930000000,

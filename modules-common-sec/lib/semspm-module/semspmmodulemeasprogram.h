@@ -6,8 +6,8 @@
 #include "secpowermoduleobserver.h"
 #include "secmeasinputdictionary.h"
 #include "uint32bitexpander.h"
+#include "vfmoduleparameter.h"
 #include <basemeasprogram.h>
-#include <clientactivecomponent.h>
 #include <timerperiodicqt.h>
 #include <QDateTime>
 #include <QFinalState>
@@ -67,7 +67,6 @@ private slots:
     void newLowerLimit(QVariant limit);
 
     void Actualize();
-    void clientActivationChanged(bool bActive);
 
 private:
     void setInterfaceComponents();
@@ -155,8 +154,6 @@ private:
     VfModuleParameter* m_pMeasEndTime = nullptr;
     VfModuleParameter* m_pMeasEstimatedEndTime = nullptr;
     VfModuleParameter* m_pMeasDurationMs = nullptr;
-    VfModuleParameter* m_pClientNotifierPar = nullptr;
-    ClientActiveComponent m_ClientActiveNotifier;
 
     // vars dealing with error measurement
     TimerTemplateQtPtr m_ActualizeTimer; // after timed out we actualize progressvalue
@@ -174,8 +171,7 @@ private:
     UInt32BitExpander m_uint32BitExpander;
 
     // Some decisions - we have enough of configration params around
-    static constexpr quint32 m_nActualizeIntervallLowFreq = 500;
-    static constexpr quint32 m_nActualizeIntervallHighFreq = 500;
+    static constexpr quint32 m_actualizeIntervall = 500;
 };
 
 #endif // SEMSPMMODULEMEASPROGRAM_H

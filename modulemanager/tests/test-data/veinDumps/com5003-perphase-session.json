@@ -5261,17 +5261,6 @@
                 "INF_ModuleInterface": {
                     "Description": "<skipped>"
                 },
-                "PAR_ClientActiveNotify": {
-                    "Description": "<skipped>",
-                    "Validation": {
-                        "Data": [
-                            0,
-                            2147483647,
-                            1
-                        ],
-                        "Type": "INTEGER"
-                    }
-                },
                 "PAR_Continuous": {
                     "Description": "<skipped>",
                     "Validation": {
@@ -5730,7 +5719,6 @@
                 "Name": "EC01"
             }
         },
-        "PAR_ClientActiveNotify": 0,
         "PAR_Continuous": 0,
         "PAR_DUTConstUnit": "I/kWh",
         "PAR_DutConstant": 10000,
@@ -5838,17 +5826,6 @@
                 },
                 "INF_ModuleInterface": {
                     "Description": "<skipped>"
-                },
-                "PAR_ClientActiveNotify": {
-                    "Description": "<skipped>",
-                    "Validation": {
-                        "Data": [
-                            0,
-                            2147483647,
-                            1
-                        ],
-                        "Type": "INTEGER"
-                    }
                 },
                 "PAR_Continuous": {
                     "Description": "<skipped>",
@@ -6310,7 +6287,6 @@
                 "Name": "EC01"
             }
         },
-        "PAR_ClientActiveNotify": 0,
         "PAR_Continuous": 0,
         "PAR_DUTConstUnit": "I/kWh",
         "PAR_DutConstant": 10000,
@@ -7003,17 +6979,6 @@
                 "INF_ModuleInterface": {
                     "Description": "<skipped>"
                 },
-                "PAR_ClientActiveNotify": {
-                    "Description": "<skipped>",
-                    "Validation": {
-                        "Data": [
-                            0,
-                            2147483647,
-                            1
-                        ],
-                        "Type": "INTEGER"
-                    }
-                },
                 "PAR_Lolimit": {
                     "Description": "<skipped>",
                     "Unit": "%",
@@ -7272,7 +7237,6 @@
                 "Name": "EM01"
             }
         },
-        "PAR_ClientActiveNotify": 0,
         "PAR_Lolimit": -10,
         "PAR_MeasTime": 120,
         "PAR_RefConstant": 7500000,

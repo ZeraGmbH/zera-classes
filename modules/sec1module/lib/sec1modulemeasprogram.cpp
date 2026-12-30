@@ -292,15 +292,6 @@ void cSec1ModuleMeasProgram::generateVeinInterface()
     m_pMeasWait->setUnit("s");
     m_pModule->m_veinModuleParameterMap[key] = m_pMeasWait; // for modules use
 
-    m_pClientNotifierPar = new VfModuleParameter(m_pModule->getEntityId(), m_pModule->getValidatorEventSystem(),
-                                           key = QString("PAR_ClientActiveNotify"),
-                                           QString("By changing this component, a client asks us for max actualize performance"),
-                                           QVariant(0));
-    m_pClientNotifierPar->setValidator(new cIntValidator(0, std::numeric_limits<int>::max(), 1));
-    m_pModule->m_veinModuleParameterMap[key] = m_pClientNotifierPar; // for modules use
-    m_ClientActiveNotifier.init(m_pClientNotifierPar);
-    connect(&m_ClientActiveNotifier, &ClientActiveComponent::clientActiveStateChanged, this, &cSec1ModuleMeasProgram::clientActivationChanged);
-
     // after configuration we still have to set the string validators
 
     m_pStatusAct = new VfModuleParameter(m_pModule->getEntityId(), m_pModule->getValidatorEventSystem(),
@@ -919,7 +910,7 @@ void cSec1ModuleMeasProgram::setsecINTNotifier()
 
 void cSec1ModuleMeasProgram::activationDone()
 {
-    m_ActualizeTimer = TimerFactoryQt::createPeriodic(m_nActualizeIntervallLowFreq);
+    m_ActualizeTimer = TimerFactoryQt::createPeriodic(m_actualizeIntervall);
     connect(m_ActualizeTimer.get(), &TimerTemplateQt::sigExpired, this, &cSec1ModuleMeasProgram::Actualize);
     m_WaitMultiTimer.setSingleShot(true);
     connect(&m_WaitMultiTimer, &QTimer::timeout, this, &cSec1ModuleMeasProgram::startNext);
@@ -1369,15 +1360,6 @@ void cSec1ModuleMeasProgram::Actualize()
         if(m_pModule->getDemo())
             updateDemoMeasurementResults();
     }
-}
-
-void cSec1ModuleMeasProgram::clientActivationChanged(bool bActive)
-{
-    // Adjust our m_ActualizeTimer timeout to our client's needs
-    m_ActualizeTimer = TimerFactoryQt::createPeriodic(bActive ? m_nActualizeIntervallHighFreq : m_nActualizeIntervallLowFreq);
-    connect(m_ActualizeTimer.get(), &TimerTemplateQt::sigExpired, this, &cSec1ModuleMeasProgram::Actualize);
-    if (m_bMeasurementRunning)
-        m_ActualizeTimer->start();
 }
 
 }

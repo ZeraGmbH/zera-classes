@@ -2,7 +2,6 @@
 #define SEC1MODULEMEASPROGRAM_H
 
 #include "sec1module.h"
-#include "clientactivecomponent.h"
 #include "multipleresulthelper.h"
 #include "secmeasinputdictionary.h"
 #include "secpowermoduleobserver.h"
@@ -72,7 +71,6 @@ private slots:
 
     void Actualize();
     void startNext();
-    void clientActivationChanged(bool bActive);
 
 private:
     void setInterfaceComponents();
@@ -178,9 +176,6 @@ private:
     VfModuleParameter* m_pMeasDurationMs = nullptr;
 
 
-    VfModuleParameter* m_pClientNotifierPar = nullptr;
-    ClientActiveComponent m_ClientActiveNotifier;
-
     cStringValidator *m_pDutConstanstUnitValidator;
     QString m_sDutConstantUnit;
     // memorising DUT Constant scaling factor in case DUT constant changes
@@ -198,8 +193,7 @@ private:
 
     // Some decisions - we have enough of configration params around
     static constexpr quint32 m_nMulMeasStoredMax = 400;
-    static constexpr quint32 m_nActualizeIntervallLowFreq = 500;
-    static constexpr quint32 m_nActualizeIntervallHighFreq = 500;
+    static constexpr quint32 m_actualizeIntervall = 500;
 
     // Multiple measurements
     qint32 m_nMeasurementsToGo = 0;

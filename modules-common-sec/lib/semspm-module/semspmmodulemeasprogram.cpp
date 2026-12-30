@@ -108,7 +108,7 @@ SemSpmModuleMeasProgram::SemSpmModuleMeasProgram(SemSpmModule *module, std::uniq
     connect(&m_resetIntRegisterState, &QState::entered, this, &SemSpmModuleMeasProgram::resetIntRegister);
     connect(&m_setEMResultState, &QState::entered, this, &SemSpmModuleMeasProgram::onEMResultState);
 
-    m_ActualizeTimer = TimerFactoryQt::createPeriodic(m_nActualizeIntervallLowFreq);
+    m_ActualizeTimer = TimerFactoryQt::createPeriodic(m_actualizeIntervall);
 }
 
 void SemSpmModuleMeasProgram::start()
@@ -277,15 +277,6 @@ void SemSpmModuleMeasProgram::generateVeinInterface()
                                          QVariant((int) -1));
     m_pRatingAct->setScpiInfo("CALCULATE", QString("%1:RATING").arg(modNr), SCPI::isQuery);
     m_pModule->m_veinModuleParameterMap[key] = m_pRatingAct; // and for the modules interface
-
-    m_pClientNotifierPar = new VfModuleParameter(m_pModule->getEntityId(), m_pModule->getValidatorEventSystem(),
-                                                 key = QString("PAR_ClientActiveNotify"),
-                                                 QString("By changing this component, a client asks us for max actualize performance"),
-                                                 QVariant(0));
-    m_pClientNotifierPar->setValidator(new cIntValidator(0, std::numeric_limits<int>::max(), 1));
-    m_pModule->m_veinModuleParameterMap[key] = m_pClientNotifierPar; // for modules use
-    m_ClientActiveNotifier.init(m_pClientNotifierPar);
-    connect(&m_ClientActiveNotifier, &ClientActiveComponent::clientActiveStateChanged, this, &SemSpmModuleMeasProgram::clientActivationChanged);
 
     m_pMeasStartTime = new VfModuleParameter(m_pModule->getEntityId(), m_pModule->getValidatorEventSystem(),
                                              key = QString("ACT_StartTime"),
@@ -944,13 +935,4 @@ void SemSpmModuleMeasProgram::Actualize()
         m_MsgNrCmdList[m_secInterface->readRegister(m_slaveRefEnergyCounterEcName, ECALCREG::MTCNTact)] = actualizeenergy;
         m_MsgNrCmdList[m_secInterface->readRegister(m_masterEcName, ECALCREG::MTCNTact)] = actualizepower;
     }
-}
-
-void SemSpmModuleMeasProgram::clientActivationChanged(bool bActive)
-{
-    // Adjust our m_ActualizeTimer timeout to our client's needs
-    m_ActualizeTimer = TimerFactoryQt::createPeriodic(bActive ? m_nActualizeIntervallHighFreq : m_nActualizeIntervallLowFreq);
-    connect(m_ActualizeTimer.get(), &TimerTemplateQt::sigExpired, this, &SemSpmModuleMeasProgram::Actualize);
-    if (m_bMeasurementRunning)
-        m_ActualizeTimer->start();
 }
