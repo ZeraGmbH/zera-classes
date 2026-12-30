@@ -12,11 +12,6 @@ JsonSessionLoader::JsonSessionLoader(QObject *parent) :
 {
 }
 
-const QString &JsonSessionLoader::getSessionFilePath() const
-{
-    return m_currentSessionFile;
-}
-
 void JsonSessionLoader::loadSession(const QString &filePath)
 {
     QJsonParseError jsonError;

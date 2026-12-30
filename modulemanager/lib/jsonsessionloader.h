@@ -8,7 +8,6 @@ class JsonSessionLoader : public QObject
     Q_OBJECT
 public:
     explicit JsonSessionLoader(QObject *parent = nullptr);
-    const QString &getSessionFilePath() const;
 signals:
     void sigModuleInfoParsed(const QString &uniqueModuleName,
                              const QString &xmlPath,
