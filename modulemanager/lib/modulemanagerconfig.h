@@ -15,7 +15,6 @@ public:
     static const QString &getDeviceName();
     bool getCustomerDataEnabled();
     const QStringList getAvailableSessions();
-    const QStringList getSessionDisplayStrings();
     const QString getDefaultSession();
     void setDefaultSession(const QString &session);
     bool containsDeviceName(const QString &devName);
